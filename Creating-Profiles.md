@@ -18,7 +18,7 @@ The easiest way to add one or more commands to a profile, is to create a `.local
 
 # System Profile Definition
 
-To aid in readability, the system-wide profiles are organized in a consistent manner.  This applies to all pull requests made to the repository.  A good base starting off point is in `/etc/templates/profile.template` [https://github.com/netblue30/firejail/blob/master/etc/templates/profile.template](https://github.com/netblue30/firejail/blob/master/etc/templates/profile.template)
+To aid in readability, the system-wide profiles are organized in a consistent manner.  This applies to all pull requests made to the repository.  A good base starting off point is in [`/usr/share/doc/firejail/profile.template`](https://github.com/netblue30/firejail/blob/master/etc/templates/profile.template)
 
 # Process/Steps for defining your own template (Contribution)
 
