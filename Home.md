@@ -20,4 +20,5 @@ If you intend to edit an existing page, **please do one of two things**:
 Thanks!
 
 # Table of Contents
+[Home](./Home) &mdash; [#2749](https://github.com/netblue30/firejail/issues/2749)
 [Creating Profiles](./Creating-Profiles) &mdash; [#2748](https://github.com/netblue30/firejail/issues/2748)
