@@ -2,17 +2,19 @@
 
 Profiles are configurations defined as how FireJail will treat the application being run under it.  This defines options such as what directories it has access to, what base system functionality it has access to, and so on.
 
-# Profile Locations
+# Profile Locations/Types
 
-The system-wide configuration is located in:
+Firejail first looks in `~/.config/firejail/` for a profile and if it doesn't find one then it looks in `/etc/firejail`.
 
-`/etc/firejail/`
+There are three types of profiles:
+ 1. full profiles (`PROGRAM_NAME.profile`)  
+    contain a whole profile
+ 2. program specific adding profiles (`PROGRAM_NAME.local`)  
+    adding commands to an existing full profile.
+ 3. globally adding profiles (`globals.local`)
+    adding commands to all existing full profile.
 
-With the following definition:
-
-`PROGRAM_NAME.profile`
-
-Users can provide their own extensions on the base functionality by defining a file in their `{HOME}/.config/firejail` directory, with the definition of `PROGRAM_NAME.local`
+The easiest way to add one or more commands to a profile, is to create a `.local` file in `~/.config/firejail/` and write the new commands to it.
 
 # System Profile Definition
 
