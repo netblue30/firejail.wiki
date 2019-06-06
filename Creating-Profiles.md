@@ -9,7 +9,7 @@ Firejail first looks in `~/.config/firejail/` for a profile and if it doesn't fi
 There are three types of profiles:
  1. full profiles (`PROGRAM_NAME.profile`)  
     contain a whole profile
- 2. Alias profiles (`PROGRAM_NAME.profile`)
+ 2. Alias profiles (`PROGRAM_NAME.profile`)  
     refer to another profile
  3. program specific adding profiles (`PROGRAM_NAME.local`)  
     adding commands to an existing full profile.
