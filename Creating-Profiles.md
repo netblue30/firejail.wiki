@@ -9,9 +9,11 @@ Firejail first looks in `~/.config/firejail/` for a profile and if it doesn't fi
 There are three types of profiles:
  1. full profiles (`PROGRAM_NAME.profile`)  
     contain a whole profile
- 2. program specific adding profiles (`PROGRAM_NAME.local`)  
+ 2. Alias profiles (`PROGRAM_NAME.profile`)
+    refer to another profile
+ 3. program specific adding profiles (`PROGRAM_NAME.local`)  
     adding commands to an existing full profile.
- 3. globally adding profiles (`globals.local`)
+ 4. globally adding profiles (`globals.local`)
     adding commands to all existing full profile.
 
 The easiest way to add one or more commands to a profile, is to create a `.local` file in `~/.config/firejail/` and write the new commands to it.
