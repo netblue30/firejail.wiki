@@ -20,16 +20,17 @@ Integrating the program into your desktop and sandboxing is easy.
 If the program is already supported by Firejail, the sandbox will pick up the right profile from */etc/firejail* directory.
 If the program is not supported yet, the sandbox will use the default profile.
 The default profile (*/etc/firejail/default.profile*) is very restrictive.
-For some program we had to relax the profile rules and remove some of the default features in order to get the program running.
+For some programs we had to relax the profile rules and remove some of the default features in order to get the program running.
 
 Follow the steps described for Firefox for a /opt install and Tor Browser for a /home install.
-We also have an AppImage example in Kdenlive.
+We also have an AppImage example in Kdenlive. For a command-line application check youtube-dl.
 <div style="height:20px;">&nbsp;</div>
 
 # Applications
 1. [Mozilla Firefox](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#mozilla-firefox-opt-install)
 2. [Tor Browser](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#tor-browser-home-install)
 3. [Kdenlive](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#kdenlive-appimage)
+4. [youtube-dl](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software/_edit#youtube-dl-command-line-program)
 <div style="height:20px;">&nbsp;</div>
 
 ## Mozilla Firefox (/opt install)
@@ -91,8 +92,7 @@ To start the browser click on the new desktop icon.
 
 ## Kdenlive (appimage)
 
-Kdenlive video editor is distributed by the developers in AppImage format. The archive includes
-quite a number of dependencies. Download the archive, move it in */opt* and build a desktop file.
+Kdenlive video editor is distributed by the developers in AppImage format. Download the archive, move it in */opt* and build a desktop file.
 
 1. Download the latest Kdenlive stable version in appimage format from https://kdenlive.org/en/download/
 
@@ -113,4 +113,24 @@ Icon=/opt/kdenlive-icon.png
 `````
 
 Drop an icon for the program in */opt* or any other directory. The official Kdenlive icon is here: https://github.com/KDE/kdenlive/blob/master/data/icons/128-apps-kdenlive.png
+<div style="height:20px;">&nbsp;</div>
 
+## youtube-dl (command-line program)
+[youtube-dl](https://github.com/ytdl-org/youtube-dl/) is a command-line program to download videos from YouTube.com and few other sites. Google changes youtube site quite often, breaking youtube-dl  application. A few days later, youtube-dl developer releases a new  version. You are interested in downloading "youtube-dl" file from the [release](https://github.com/ytdl-org/youtube-dl/releases) page:
+<div style="height:20px;">&nbsp;</div>
+
+[[images/youtube-dl-download.png]]
+<div style="height:20px;">&nbsp;</div>
+
+1. Uninstall youtube-dl version supplied by your distribution (no Debian: sudo apt-get purge youtube-dl)
+2. Download the latest youtube-dl file as explained above
+3. Copy the downloaded file in /usr/bin
+`````
+$ su
+# cp youtubue-dl /usr/bin/.
+# chmod +x /usr/bin/youtube-dl
+`````
+4. Reconfigure Firejail
+`````
+$ sudo firecfg
+`````
