@@ -122,7 +122,7 @@ Drop an icon for the program in */opt* or any other directory. The official Kden
 [[images/youtube-dl-download.png]]
 <div style="height:20px;">&nbsp;</div>
 
-1. Uninstall youtube-dl version supplied by your distribution (no Debian: sudo apt-get purge youtube-dl)
+1. Uninstall youtube-dl version supplied by your distribution (on Debian: sudo apt-get purge youtube-dl)
 2. Download the latest youtube-dl file as explained above
 3. Copy the downloaded file in /usr/bin
 `````
