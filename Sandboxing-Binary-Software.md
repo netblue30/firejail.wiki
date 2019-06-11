@@ -24,6 +24,13 @@ For some program we had to relax the profile rules and remove some of the defaul
 
 Follow the steps described for Firefox for a /opt install and Tor Browser for a /home install.
 We also have an AppImage example in Kdenlive.
+<div style="height:20px;">&nbsp;</div>
+
+# Applications
+1. [Mozilla Firefox](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#mozilla-firefox-opt-install)
+2. [Tor Browser](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#tor-browser-home-install)
+3. [Kdenlive](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#kdenlive-appimage)
+<div style="height:20px;">&nbsp;</div>
 
 ## Mozilla Firefox (/opt install)
 
@@ -48,6 +55,7 @@ Type=Application
 `````
 
 To start the browser click on the new desktop icon.
+<div style="height:20px;">&nbsp;</div>
 
 ## Tor Browser (/home install)
 
@@ -79,6 +87,7 @@ Replace username with your current user name on Icon line above.
 
 *~/tor-browser_en-US* directory acts as your new home directory inside the sandbox.
 To start the browser click on the new desktop icon.
+<div style="height:20px;">&nbsp;</div>
 
 ## Kdenlive (appimage)
 
