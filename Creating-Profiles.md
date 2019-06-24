@@ -1,28 +1,34 @@
 # Profile Description
 
-Profiles are configurations defined as how FireJail will treat the application being run under it.  This defines options such as what directories it has access to, what base system functionality it has access to, and so on.
+Profiles are configurations defined as how Firejail will treat the application being run under it.  This defines options such as what directories it has access to, what base system functionality it has access to, and so on.
 
 # Profile Locations/Types
-
-Firejail first looks in `~/.config/firejail/` for a profile and if it doesn't find one then it looks in `/etc/firejail`.
+Your install path of firejail may change from `/usr/local` to `/` depending on your package or install configuration.  
+Firejail first looks in `~/.config/firejail/` for a profile and if it doesn't find one then it looks in `/etc/firejail`.  
+The execution order can be seen for the thunderbird profile as `include thunderbird.local` and then `include globals.local`.
 
 There are four types of profiles:
  1. full profiles (`PROGRAM_NAME.profile`)  
-    contain a whole profile
+    contain a whole profile on a   
+    like `firejail/etc/thunderbird.profile`
  2. Alias profiles (`PROGRAM_NAME.profile`)  
-    refer to another profile
+    refer to another profile  
+    ie for `thunderbird-beta.profile` using `include thunderbird.profile`
  3. program specific adding profiles (`PROGRAM_NAME.local`)  
-    adding commands to an existing full profile.
+    adding commands to an existing full profile like for allowing local features  
+    ie in thunderbird.local `ignore nodbus`
  4. globally adding profiles (`globals.local`)  
-    adding commands to all existing full profile.
+    adding commands to all existing full profile  
+    like by shell `firejail --whitelist=~/Downloads/thunderbird thunderbird`
 
-The easiest way to add one or more commands to a profile, is to create a `.local` file in `~/.config/firejail/` and write the new commands to it.
+The easiest way to add one or more commands to a profile, is to create a `.local` file in `~/.config/firejail/` and write the new commands to it.  
+TODO: short explanation of overwrite handling
 
 # System Profile Definition
 
-To aid in readability, the system-wide profiles are organized in a consistent manner.  This applies to all pull requests made to the repository.  A good base starting off point is in [`/usr/share/doc/firejail/profile.template`](https://github.com/netblue30/firejail/blob/master/etc/templates/profile.template)
+To aid in readability, the system-wide profiles are organized in a consistent manner.  This applies to all pull requests made to the repository.  A good base starting off point is in [`/usr/share/doc/firejail/profile.template`](https://github.com/netblue30/firejail/blob/master/etc/templates/profile.template) or `firejail/etc/templates/profile.template` for the git repo.
 
-# Process/Steps for defining your own template (Contribution)
+# Contribution steps for defining your own profile
 
 The process is fairly straightforward, given the template above:
 
