@@ -1,24 +1,24 @@
 <div style="height:20px;">&nbsp;</div>
 
 ## Technology
-* Why on earth should I use Firejail?
-* How does it compare with Docker, LXC, nspawn?
-* hat is the overhead of the sandbox?
+* [Why on earth should I use Firejail?](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#why-on-earth-should-i-use-firejail)
+* [How does it compare with Docker, LXC, nspawn?](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#how-does-it-compare-with-docker-lxc-nspawn)
+* [What is the overhead of the sandbox?](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#what-is-the-overhead-of-the-sandbox)
 
 ## Applications
-* Firefox doesn’t open in a new sandbox.
-* How do I run two instances of Firefox?
-* How do I run VLC in a sandbox without network access?
-* Can you sandbox Steam games and Skype?
+* [Firefox doesn’t open in a new sandbox.](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#firefox-doesnt-open-in-a-new-sandbox-instead-it-opens-a-new-tab-in-an-existing-firefox-instance)
+* [How do I run two instances of Firefox?](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#how-do-i-run-two-instances-of-firefox)
+* [How do I run VLC in a sandbox without network access?](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#how-do-i-run-vlc-in-a-sandbox-without-network-access)
+* [Can you sandbox Steam games and Skype?](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#can-you-sandbox-steam-games-and-skype)
 
 ## Known Problems
-* PulseAudio 7.0/8.0 issue
-* Firefox 60 problems
-* LibreOffice on Ubuntu 18.04
-* Cannot install new software while Firejail is running
-* Cannot connect to ibus-daemon in a new network namespace
-* Firefox crashing on Netflix, AMDGPU PRO, Nvidia closed source drivers
-* I’ve noticed the title bar in Firefox shows “(as superuser)”, is this normal?
+* [PulseAudio 7.0/8.0 issue](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#pulseaudio-7080-issue)
+* [Firefox 60 problems](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#firefox-60-problems)
+* [LibreOffice on Ubuntu 18.04](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#libreoffice-on-ubuntu-1804)
+* [Cannot install new software while Firejail is running](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#cannot-install-new-software-while-firejail-is-running)
+* [Cannot connect to ibus-daemon in a new network namespace](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#cannot-connect-to-ibus-daemon-in-a-new-network-namespace)
+* [Firefox crashing on Netflix, AMDGPU PRO, Nvidia closed source drivers](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#firefox-crashing-on-netflix-amdgpu-pro-nvidia-closed-source-drivers)
+* [I’ve noticed the title bar in Firefox shows “(as superuser)”, is this normal?](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#ive-noticed-the-title-bar-in-firefox-shows-as-superuser-is-this-normal)
 
 <div style="height:20px;">&nbsp;</div>
 
