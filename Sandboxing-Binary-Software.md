@@ -1,4 +1,4 @@
-As a rule, don't install random software you find on Internet.
+As a rule, _don't install random software you find on Internet_.
 Use this guide to install newer versions of the software you already have in your package manager,
 or software from sources you trust. Always grab the binary archive directly from the developer.
 
@@ -32,6 +32,7 @@ We also have an AppImage example in Kdenlive. For a command-line application che
 3. [Kdenlive](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#kdenlive-appimage)
 4. [youtube-dl](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#youtube-dl-command-line-program)
 <div style="height:20px;">&nbsp;</div>
+Hint: Paths might need adaption due to Firejail install configuration/package.
 
 ## Mozilla Firefox (/opt install)
 
