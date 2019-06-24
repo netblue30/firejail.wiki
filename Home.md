@@ -25,3 +25,5 @@ Thanks!
 [Creating Profiles](./Creating-Profiles) &mdash; [discussion](https://github.com/netblue30/firejail/issues/2748)
 
 [Sandboxing Binary Software](./Sandboxing-Binary-Software) &mdash; [discussion](https://github.com/netblue30/firejail/issues/2755)
+
+[Frequently Asked Questions](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions) &mdash; [discussion](https://github.com/netblue30/firejail/issues/2792)
