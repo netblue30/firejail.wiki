@@ -19,10 +19,11 @@ There are four types of profiles:
     ie in thunderbird.local `ignore nodbus`
  4. globally adding profiles (`globals.local`)  
     adding commands to all existing full profile  
-    like by shell `firejail --whitelist=~/Downloads/thunderbird thunderbird`
+    by creating such profile.
 
 The easiest way to add one or more commands to a profile, is to create a `.local` file in `~/.config/firejail/` and write the new commands to it.  
-TODO: short explanation of overwrite handling
+TODO: short explanation of overwrite handling  
+Additionally one can use shell commands like `firejail --whitelist=~/Downloads/thunderbird thunderbird` for more flexibility.
 
 # System Profile Definition
 
