@@ -124,7 +124,7 @@ File blacklisted in a running jail cannot be removed from outside of jail. This 
 
 Firejail implements blacklisting by mounting an empty, read-only file or directory on top of the original file. The kernel, at least the older kernels, will refuse to delete the file because it is a mount point in some other place in the system.
 
-The problem is fixed in Linux kernels 3.18 or newer. This is the commit: vfs: Lazily remove mounts on unlinked files and directories
+The problem is fixed in Linux kernels 3.18 or newer.
  
 ## Cannot connect to ibus-daemon in a new network namespace
 
