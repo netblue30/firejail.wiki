@@ -3,27 +3,26 @@
 Profiles are configurations defined as how Firejail will treat the application being run under it.  This defines options such as what directories it has access to, what base system functionality it has access to, and so on.
 
 # Profile Locations/Types
-Your install path of firejail may change from `/usr/local` to `/` depending on your package or install configuration.  
-Firejail first looks in `~/.config/firejail/` for a profile and if it doesn't find one then it looks in `/etc/firejail`.  
-The execution order can be seen for the thunderbird profile as `include thunderbird.local` and then `include globals.local`.
-
+Firejail's installation path depends on the package or install configuration being usually `/usr/local` or `/`.  
+Upon execution Firejail first looks in `~/.config/firejail/` for a profile and if it doesn't find one, it looks in `/etc/firejail`.  
 There are four types of profiles:
- 1. full profiles (`PROGRAM_NAME.profile`)  
-    contain a whole profile on a   
-    like `firejail/etc/thunderbird.profile`
+ 1. Full profiles (`PROGRAM_NAME.profile`)  
+    contain a whole profile  
+    like `/etc/thunderbird.profile`.
  2. Alias profiles (`PROGRAM_NAME.profile`)  
     refer to another profile  
-    ie for `thunderbird-beta.profile` using `include thunderbird.profile`
- 3. program specific adding profiles (`PROGRAM_NAME.local`)  
-    adding commands to an existing full profile like for allowing local features  
-    ie in thunderbird.local `ignore nodbus`
- 4. globally adding profiles (`globals.local`)  
-    adding commands to all existing full profile  
+    ie in `/etc/thunderbird-beta.profile` using `include thunderbird.profile`.
+ 3. Program specific profiles (`PROGRAM_NAME.local`)  
+    add commands to an existing full profile like for allowing local features  
+    ie in a self-created file `thunderbird.local` with content `ignore nodbus`.
+ 4. The global profile (`globals.local`)  
+    adds the commands to all existing full profiles  
     by creating such profile.
+Therefore the easiest way to add one or more commands to a profile, is to create a `.local` file in `~/.config/firejail/` and write the new commands to it.  
 
-The easiest way to add one or more commands to a profile, is to create a `.local` file in `~/.config/firejail/` and write the new commands to it.  
-TODO: short explanation of overwrite handling  
-Additionally one can use shell commands like `firejail --whitelist=~/Downloads/thunderbird thunderbird` for more flexibility.
+TODO: write tests for overwrite handling of folders and explain  
+`noblacklist > blacklist-nolog > blacklist > read-only > whitelist` defines the order of importance, which means that `noblacklist` can not be overwritten by the latter and so on.  
+For further flexibility we can use shell commands like `firejail --whitelist=~/Downloads/thunderbird thunderbird`.
 
 # System Profile Definition
 
