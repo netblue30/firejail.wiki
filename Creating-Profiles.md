@@ -42,7 +42,8 @@ At this point, you can either create a symlink from your `/etc/firejail/PROGRAM.
 
 5.  Create a symlink from `/usr/local/bin/<PROGRAM>` to `/usr/bin/firejail`
 
-At this point, the profile is in the most restrictive mode possible, and running the program may not launch or give errors.  You can comment out lines with a `#` symbol, rerun, and rinse and repeat til you get a working solution.
+At this point, the profile is in the most restrictive mode possible, and running the program may not launch or give errors.  You can comment out lines with a `#` symbol, rerun, and rinse and repeat til you get a working solution.  
+Alternatively, if your program acts like a similar program (e.g. an electron app is similar to Discord and teams-for-linux), you can look at their profiles to get started on your own.  
+The debugger options `--alow-debuggers, --debug, --debug{-blacklists,-caps,-errnos,-private-lib,-protocols,-syscalls,-whitelists}` may be of use.
 
-Alternatively, if your program acts like a similar program (e.g. an electron app is similar to Discord and teams-for-linux), you can look at their profiles to get started on your own.
-The debugger options `--alow-debuggers, --debug, --debug{-blacklists,-caps,-errnos,-private-lib,-protocols,-syscalls,-whitelists,` may be of use.
+6.  Push your changes to your repository and create a pull request.
