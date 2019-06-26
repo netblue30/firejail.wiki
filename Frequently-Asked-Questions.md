@@ -98,7 +98,7 @@ Running ls /etc/firejail/*.profile will list all the security profiles distribut
  
 ## PulseAudio 7.0/8.0 issue
 
-The srbchannel IPC mechanism, introduced in PulseAudio 6.0, was enabled by default in release 7.0. Many Linux users are reporting sound problems when running applications in Firejail sandbox. It affects among others Arch, Ubuntu 16.04 and Mint users. This problem was fixed PulseAudio version 9.0. Run “firecfg --fix” in a terminal or apply the following configuration to mask the problem:
+The srbchannel IPC mechanism, introduced in PulseAudio 6.0, was enabled by default in release 7.0. Many Linux users are reporting sound problems when running applications in Firejail sandbox. It affects among others Ubuntu 16.04 and Mint users. This problem was fixed PulseAudio version 9.0. Run “firecfg --fix” in a terminal or apply the following configuration to mask the problem:
 `````
     $ mkdir -p ~/.config/pulse
     $ cd ~/.config/pulse
@@ -108,7 +108,8 @@ The srbchannel IPC mechanism, introduced in PulseAudio 6.0, was enabled by defau
 A logout/login is required for the changes to take effect.
 
 If you have problems with PulseAudio 9.x use the previous fix, or configure “enable-memfd = yes” in /etc/pulse/daemon.conf.
- 
+
+
 ## Firefox 60 problems
 
 Firefox 60 doesn’t work with Firejail version 0.9.52 or older. Patched security profiles for are available for Firejail versions 0.9.38.x (LST) and 0.9.52. You can find them in our [profile fixes section]. Another option is to install Firejail 0.9.54.
