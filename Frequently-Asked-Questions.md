@@ -17,6 +17,7 @@
 * [LibreOffice on Ubuntu 18.04](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#libreoffice-on-ubuntu-1804)
 * [Cannot install new software while Firejail is running](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#cannot-install-new-software-while-firejail-is-running)
 * [Cannot connect to ibus-daemon in a new network namespace](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#cannot-connect-to-ibus-daemon-in-a-new-network-namespace)
+* [Killing jailed process does not work](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#cannot-kill-firejailed-program)
 * [Firefox crashing on Netflix, AMDGPU PRO, Nvidia closed source drivers](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#firefox-crashing-on-netflix-amdgpu-pro-nvidia-closed-source-drivers)
 * [I’ve noticed the title bar in Firefox shows “(as superuser)”, is this normal?](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#ive-noticed-the-title-bar-in-firefox-shows-as-superuser-is-this-normal)
 
@@ -129,6 +130,10 @@ The problem is fixed in Linux kernels 3.18 or newer.
 ## Cannot connect to ibus-daemon in a new network namespace
 
 ibus-daemon is used to change the system language, for example to switch between English (US) input and Japanese inputs. In a sandbox using a new network namespace ibus-daemon socket is disabled and keyboard switching capability is lost.
+
+## Cannot kill firejailed program
+
+Check namespace support like for killall (command option --ns) and adapt the command for `firejail --tree` output. 
  
 ## Firefox crashing on Netflix, AMDGPU PRO, Nvidia closed source drivers
 
