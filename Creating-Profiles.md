@@ -29,23 +29,13 @@ For further flexibility we can use shell commands like `firejail --whitelist=~/D
 
 System-wide profiles for pull requests are supposed to be created in folder `etc` and are based on a template in [`/usr/share/doc/firejail/profile.template`](https://github.com/netblue30/firejail/blob/master/etc/templates/profile.template).
 
-# Contribution steps for defining your own profile
+# Steps for contributing your own profile
 
 The process is fairly straightforward, given the template:
 
-1.  Create a fork of the project to your own instance
-2.  Check out that fork you created.
-3.  Create a branch, ideally with a descriptive name
-4.  Copy `etc/templates/profile.template` into `etc/PROGRAM.template`
-
-At this point, you can either create a symlink from your `/etc/firejail/PROGRAM.template` to your copy in the repository, or you can copy your template after edits.
-
-5.  Create a symlink from `/usr/local/bin/<PROGRAM>` to `/usr/bin/firejail`
-
-At this point, the profile is in the most restrictive mode possible, and running the program may not launch or give errors.  You can comment out lines with a `#` symbol, rerun, and rinse and repeat til you get a working solution.  
-Alternatively, if your program acts like a similar program (e.g. an electron app is similar to Discord and teams-for-linux), you can look at their profiles to get started on your own.  
-The debugger options `--alow-debuggers, --debug, --debug{-blacklists,-caps,-errnos,-private-lib,-protocols,-syscalls,-whitelists}` may be of use.
-
-6.  Audit your profile by calling `firejail --audit <PROGRAM>` on the according profile for checking common access rights including pid,caps,seccomp,files,network,dbus,dev and x11.
-
-7.  Push your changes to your repository and create a pull request.
+1.  Copy `etc/templates/profile.template` to `~/PROGRAM.profile`
+2.  Open `~/PROGRAM.profile` in a text editor and follow the introductions in the file.
+    To run use `firejail --profile=PROGRAM.profile PROGRAM`.
+If your program acts like a similar program (e.g. an electron app is similar to Discord and teams-for-linux), you can look at their profiles.  
+The debugger options `--debug`, `--debug-{blacklists, caps, errnos, private-lib, protocols, syscalls, whitelists}`, `--trace`, `--build` may be of use.
+3.  Create a pull request.
