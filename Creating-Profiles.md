@@ -19,11 +19,11 @@ There are four types of profiles:
     adds the commands to all existing full profiles  
     by creating such profile.
 Therefore the easiest way to add one or more commands to a profile, is to create a `.local` file in `~/.config/firejail/` and write the new commands to it.  
+ 
+`noblacklist`/`nowhitelist` permits/forbids file/location in any later blacklist. `blacklist`/`whitelist` permits/forbids everything not explicitly forbidden/permitted.  
+**Be aware** of correct use of `read-only` due to issue [#1235](https://github.com/netblue30/firejail/issues/1235). 
 
-TODO: write tests for overwrite handling of folders(noblacklist vs nowhitelist vs blacklist-nolog vs blacklist vs whitelist vs read-only).  
-`noblacklist` permits file/location in any later blacklist, whereas `nowhitelist` forbids file/location in any later blacklist. `blacklist` permits everything not explicitly forbidden, whereas `whitelist` forbids everything not explicitly permitted. `read-only` usually involved often used program paths like `/bin`.
-
-For further flexibility we can use shell commands like `firejail --whitelist=~/Downloads/thunderbird thunderbird`.
+For further flexibility you can use shell commands like `firejail --whitelist=~/Downloads/thunderbird thunderbird`.
 
 # System Profile Definition
 
@@ -37,5 +37,5 @@ The process is fairly straightforward, given the template:
 2.  Open `~/PROGRAM.profile` in a text editor and follow the introductions in the file.
     To run use `firejail --profile=PROGRAM.profile PROGRAM`.
 If your program acts like a similar program (e.g. an electron app is similar to Discord and teams-for-linux), you can look at their profiles.  
-The debugger options `--debug`, `--debug-{blacklists, caps, errnos, private-lib, protocols, syscalls, whitelists}`, `--trace`, `--build` may be of use.
+The debugger options `--debug`, `--debug-{blacklists, caps, errnos, private-lib, protocols, syscalls, whitelists}`, `--trace`, `--build` and `--audit` may be of use.
 3.  Create a pull request.
