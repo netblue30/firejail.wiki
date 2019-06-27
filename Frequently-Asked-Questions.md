@@ -12,6 +12,7 @@
 * [Can you sandbox Steam games and Skype?](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#can-you-sandbox-steam-games-and-skype)
 
 ## Known Problems
+* [RTNETLINK error using "--net" option](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#RTNETLINK-error)
 * [PulseAudio 7.0/8.0 issue](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#pulseaudio-7080-issue)
 * [Firefox 60 problems](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#firefox-60-problems)
 * [LibreOffice on Ubuntu 18.04](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#libreoffice-on-ubuntu-1804)
@@ -96,7 +97,11 @@ Running ls /etc/firejail/*.profile will list all the security profiles distribut
 # Known Problems
 
 <div style="height:20px;">&nbsp;</div>
- 
+
+## RTNETLINK error
+
+`firejail --net=eth1 firefox` yields in `RTNETLINK answers: Operation not supported`. Missing modules, kernel update without reboot are cause. Look at issue [#2046](https://github.com/netblue30/firejail/issues/2046) or [#2387](https://github.com/netblue30/firejail/issues/2387).
+
 ## PulseAudio 7.0/8.0 issue
 
 The srbchannel IPC mechanism, introduced in PulseAudio 6.0, was enabled by default in release 7.0. Many Linux users are reporting sound problems when running applications in Firejail sandbox. It affects among others Ubuntu 16.04 and Mint users. This problem was fixed PulseAudio version 9.0. Run “firecfg --fix” in a terminal or apply the following configuration to mask the problem:
