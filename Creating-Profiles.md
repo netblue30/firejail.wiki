@@ -46,4 +46,6 @@ At this point, the profile is in the most restrictive mode possible, and running
 Alternatively, if your program acts like a similar program (e.g. an electron app is similar to Discord and teams-for-linux), you can look at their profiles to get started on your own.  
 The debugger options `--alow-debuggers, --debug, --debug{-blacklists,-caps,-errnos,-private-lib,-protocols,-syscalls,-whitelists}` may be of use.
 
-6.  Push your changes to your repository and create a pull request.
+6.  Audit your profile by calling `firejail --audit <PROGRAM>` on the according profile.
+
+7.  Push your changes to your repository and create a pull request.
