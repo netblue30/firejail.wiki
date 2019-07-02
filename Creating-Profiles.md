@@ -8,7 +8,8 @@
 ## General
 `/usr/local` or `/` are usually Firejail's installation paths.  
 `/run/firejail/`(tmpfs) is the place for Firejail's settings.  
-`~/.config/firejail/` is the place for user-defined settings(profiles).
+`~/.config/firejail/` is the place for user-defined settings(profiles).  
+`find / -maxdepth 10 -type d -name "firejail" -print 2> /dev/null` might also help.
 
 Profiles are configurations defined as how Firejail will treat the application being run under it. This defines options such as what directories it has access to, what base system functionality it has access to, and so on.
 
