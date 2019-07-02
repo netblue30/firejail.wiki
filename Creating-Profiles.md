@@ -33,17 +33,18 @@ Flexible adaptions belong into scripts/shell commands like `firejail --whitelist
  
 # Common mistakes
 
-1.  `blacklist PATH`: `PATH` is **still present**, but not accessible (with `whitelist` they **don't exist**)
-2.  `noblacklist ~/Documents/presentations` `blacklist ~/Documents`: does not work
-3.  whitelisting in profiles: new files are not saved (=> don't use for text editors, image editing software, ... )
-4.  <strike>`read-only` issue [#1235](https://github.com/netblue30/firejail/issues/1235).</strike> fixed in master, currently in-testing
+1.  The default configuration starts any program with a profile with a sandbox. However a user can still run without firejail (`/usr/bin/firefox`) and use the commandline (`firejail --noprofile firefox`, `firejail --profile=myprofiel.profile firefox`). Likewise any local non-admin user may change firejail behavior by editing `~/.config/firejail`.
+2.  `blacklist PATH`: `PATH` is **still present**, but not accessible (with `whitelist` they **don't exist**)
+3.  `noblacklist ~/Documents/presentations` `blacklist ~/Documents`: does not work
+4.  whitelisting in profiles: new files are not saved (=> don't use for text editors, image editing software, ... )
+5.  <strike>`read-only` issue [#1235](https://github.com/netblue30/firejail/issues/1235).</strike> fixed in master, currently in-testing
 
 # Difference of local/global full/adaption profiles
 
 For each including of files, the local profiles in `~/.config/firejail` have precedence before global profiles in `etc`.  
 For local and global profiles full profiles `<PROGRAM>.profile` and local adaptions `<PROGRAM>.local` are loaded with according precedence.  
 For example, we can write a profile `thunderbird.profile` inside `~/.config/firejail` to be loaded instead of the profile in `etc` or we can write local adaptions inside `~/.config/firejail` for local adaptions as `thunderbird.local`.  
-**Be aware** that the local non-admin user may change `~/.config/firejail` and depending on your setup you might need to restrict write access to that folder. Further a user can still run without firejail (`/usr/bin/firefox`) and use the commandline (`firejail --noprofile firefox`, `firejail --profile=myprofiel.profile firefox`)
+
 
 # Steps for contributing your own profile
 
