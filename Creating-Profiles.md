@@ -6,6 +6,9 @@
 * [Common mistakes](https://github.com/netblue30/firejail/wiki/Creating-Profiles#common-mistakes)
 
 ## General
+`/usr/local` or `/` are usually Firejail's installation paths.  
+`/run/firejail/`(tmpfs) is the place for Firejail's settings.  
+`~/.config/firejail/` is the place for user-defined settings(profiles).
 
 Profiles are configurations defined as how Firejail will treat the application being run under it. This defines options such as what directories it has access to, what base system functionality it has access to, and so on.
 
@@ -15,8 +18,7 @@ The execution sequence is generally the following:
     1. Redirection due to alias profile (loading full profile)
     2. Persistent local customization
     3. Persistent global definitions
-    4. Profile content (which often uses common settings)  
-Firejail's installation path depends on the package or install configuration being usually `/usr/local` or `/`. 
+    4. Profile content (which often uses common settings)
 
 ## Locations and Types
  
