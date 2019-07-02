@@ -32,7 +32,7 @@ We also have an AppImage example in Kdenlive. For a command-line application che
 3. [Kdenlive](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#kdenlive-appimage)
 4. [youtube-dl](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#youtube-dl-command-line-program)
 <div style="height:20px;">&nbsp;</div>
-Hint: Paths might need adaption due to Firejail install configuration/package.
+Hint: See [General](https://github.com/netblue30/firejail/wiki/Creating-Profiles#general) for Firejail's paths.
 
 ## Mozilla Firefox (/opt install)
 
