@@ -142,13 +142,15 @@ Check namespace support like for killall (command option --ns) and adapt the com
  
 ## Firefox crashing on Netflix, AMDGPU PRO, Nvidia closed source drivers
 
+You should first set `browser-allow-drm` to `yes` in `/etc/firejail/firejail.config` or add `ignore noexec ${HOME}` to your `firefox.local`. If you are using NVIDIA proprietary drivers, you must also set `ignore noroot` in your `firefox.local`.
+
+If this didn't work, try the old solution.
+<details><summary>old solution</summary>
 We are still working on these problems. From what we’ve seen so far, these programs make liberal use of system calls such as chroot and ptrace. These syscalls have no place in regular, well behaved programs, and seccomp kills the application immediately. Workarounds involve disabling seccomp and allowing ptrace utility. Example:
 `````
     $ firejail --allow-debuggers --ignore=seccomp --ignore=protocol --ignore=noroot --ignore=nogroups --ignore=nonewprivs firefox --no-remote
 `````
-
-You should also set `browser-allow-drm yes` in `/etc/firejail/firejail.config`.
- 
+</details>
 
 ## I’ve noticed the title bar in Firefox shows “(as superuser)”, is this normal?
 
