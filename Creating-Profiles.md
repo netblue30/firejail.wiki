@@ -14,12 +14,14 @@
 Profiles are configurations defined as how Firejail will treat the application being run under it. This defines options such as what directories it has access to, what base system functionality it has access to, and so on.
 
 The execution sequence is generally the following:
- 1. Command line parameter execution as ?persistent customizations?
+ 1. Command line parameter execution as customizations
  2. Recursive running the profiles
     1. Redirection due to alias profile (loading full profile)
-    2. Persistent local customization
-    3. Persistent global definitions
+    2. Local customization
+    3. Global customization
     4. Profile content (which often uses common settings)
+
+See [Locations and Types](https://github.com/netblue30/firejail/wiki/Creating-Profiles#locations-and-types), or the profile template in [`/usr/share/doc/firejail/profile.template`](https://github.com/netblue30/firejail/blob/master/etc/templates/profile.template) and the man page for understanding the customizations.
 
 ## Locations and Types
  
