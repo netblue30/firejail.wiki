@@ -44,6 +44,8 @@ We use the latest Linux kernel security features, such as namespaces and seccomp
 Docker, LXC and nspawn are container managers. A container is a separate root filesystem. The software runs in this new filesystem. Firejail is a security sandbox. It works on your existing filesystem. It is modeled after the security sandbox distributed with Google Chrome.
 
 Containers and sandboxes use the same Linux kernel technology, Linux namespaces. The developer focus is different. Containers target the virtualization market, while sandboxes focus on application security.
+
+(2018-05-28) Docker and firejail use similar features like namespaces, seccomp, capabilities. This means firejail is unable to create its own sandbox when run inside docker. See [#1956](https://github.com/netblue30/firejail/issues/1956#issuecomment-391660354).
  
 
 ## What is the overhead of the sandbox?
