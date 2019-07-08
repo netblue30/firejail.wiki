@@ -15,7 +15,7 @@
 ## Known Problems
 * [RTNETLINK error using "--net" option](#RTNETLINK-error)
 * [PulseAudio 7.0/8.0 issue](#pulseaudio-7080-issue)
-* [Firefox mailto and thunderbird attachments do not work](#Firefox-mailto-and-thunderbird-attachments-do-not-work)
+* [Browser mailto and mail programs attachments do not work](#Browser-mailto-and-mail-programs-attachments-do-not-work)
 * [Firefox 60 problems](#firefox-60-problems)
 * [LibreOffice on Ubuntu 18.04](#libreoffice-on-ubuntu-1804)
 * [Cannot install new software while Firejail is running](#cannot-install-new-software-while-firejail-is-running)
@@ -120,10 +120,10 @@ A logout/login is required for the changes to take effect.
 
 If you have problems with PulseAudio 9.x use the previous fix, or configure “enable-memfd = yes” in /etc/pulse/daemon.conf.
 
-## Firefox mailto and thunderbird attachments do not work
+## Browser mailto and mail programs attachments do not work
 
-Create local profiles with content `ignore ndbus` for firefox as in [#2795](https://github.com/netblue30/firejail/issues/2795).
-For Thunderbird downloads or attachments use `firejail --whitelist=~/Downloads/thunderbird thunderbird` in a shell script or the whitelist in a local profile.
+Mailto usually uses dbus and is thus disabled by default. Create local profiles with content `ignore ndbus` for firefox or chromium as in [#2795](https://github.com/netblue30/firejail/issues/2795) and [#1718](https://github.com/netblue30/firejail/issues/1718).  
+Mail programs do not need interaction with all of the filesystem. For downloads by mail programs or attachments use alike commands to thunderbird (`firejail --whitelist=~/Downloads/thunderbird thunderbird`) in a shell script or the whitelist in local profiles.
 
 ## Firefox 60 problems
 
