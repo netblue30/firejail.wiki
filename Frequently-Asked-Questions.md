@@ -8,6 +8,7 @@
 ## Applications
 * [Firefox doesn’t open in a new sandbox.](#firefox-doesnt-open-in-a-new-sandbox-instead-it-opens-a-new-tab-in-an-existing-firefox-instance)
 * [How do I run two instances of Firefox?](#how-do-i-run-two-instances-of-firefox)
+* [How do I run Tor browser?](#how-do-i-run-tor-browser)
 * [How do I run VLC in a sandbox without network access?](#how-do-i-run-vlc-in-a-sandbox-without-network-access)
 * [Can you sandbox Steam games and Skype?](#can-you-sandbox-steam-games-and-skype)
 
@@ -72,6 +73,9 @@ Then, start the second sandbox:
     $ firejail firefox -P "NAME" --no-remote
 `````
  
+## How do I run tor browser?
+
+See [Tor Browser home install](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#tor-browser-home-install).
 
 ## How do I run VLC in a sandbox without network access?
 
