@@ -14,6 +14,7 @@
 * [Can you sandbox Steam games and Skype?](#can-you-sandbox-steam-games-and-skype)
 
 ## Known Problems
+* [A program does not start with firejail](#A-program-does-not-start-with-firejail)
 * [RTNETLINK error using "--net" option](#RTNETLINK-error)
 * [PulseAudio 7.0/8.0 issue](#pulseaudio-7080-issue)
 * [Browser mailto and mail programs attachments do not work](#Browser-mailto-and-mail-programs-attachments-do-not-work)
@@ -117,6 +118,17 @@ Running ls /etc/firejail/*.profile will list all the security profiles distribut
 # Known Problems
 
 <div style="height:20px;">&nbsp;</div>
+
+## A program does not start with firejail
+
+`firejail --list` does not show the running program to be inside a firejail sandbox.
+This can have 2 causes:
+  1. There is no firejail profile, check [wiki:profiles](https://github.com/netblue30/firejail/wiki/Creating-Profiles)
+  2. The profile was not loaded
+The latter may be caused by your package or installing. `whereis PROGRAM` or `locate` helps you to find the program path. Conversely you can check for the `firecfg` path to run.  
+Finally check the execution binary of PROGRAM:  
+2019-07-09 The program may not be installed to `/usr/local`, `/opt` and is expected to be in standard paths `/bin` etc. If `firecfg` does not work, you can create your own link `ln -s /usr/bin/firejail /usr/local/bin/PROGRAM` and in the same way the desktop files for your desktop environment.  
+Future use of LD_PRELOAD may change this.
 
 ## RTNETLINK error
 
