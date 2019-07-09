@@ -17,6 +17,7 @@
 * [RTNETLINK error using "--net" option](#RTNETLINK-error)
 * [PulseAudio 7.0/8.0 issue](#pulseaudio-7080-issue)
 * [Browser mailto and mail programs attachments do not work](#Browser-mailto-and-mail-programs-attachments-do-not-work)
+* [Cannot open hyperlink with web browser using another application](#cannot-open-hyperlink-with-web-browser-using-another-application)
 * [Firefox 60 problems](#firefox-60-problems)
 * [LibreOffice on Ubuntu 18.04](#libreoffice-on-ubuntu-1804)
 * [Cannot install new software while Firejail is running](#cannot-install-new-software-while-firejail-is-running)
@@ -138,6 +139,11 @@ If you have problems with PulseAudio 9.x use the previous fix, or configure “e
 
 Mailto usually uses dbus and is thus disabled by default. Create local profiles with content `ignore ndbus` for firefox or chromium as in [#2795](https://github.com/netblue30/firejail/issues/2795) and [#1718](https://github.com/netblue30/firejail/issues/1718).  
 Mail programs do not need interaction with all of the filesystem. For downloads by mail programs or attachments use alike commands to thunderbird (`firejail --whitelist=~/Downloads/thunderbird thunderbird`) in a shell script or the whitelist in local profiles.
+
+## Cannot open hyperlink with web browser using another application
+
+It is recommended to copy-paste links from with application with the hyperlink into an already running web browser. This will always be the safest bet, allbeit not very user-friendly. See [#2228](https://github.com/netblue30/firejail/issues/2228) and [#2047](https://github.com/netblue30/firejail/issues/2047)
+
 
 ## Firefox 60 problems
 
