@@ -73,7 +73,9 @@ The debugger options `--debug`, `--debug-{blacklists, caps, errnos, private-lib,
 1.  `blacklist PATH`: `PATH` is **still present**, but not accessible (with `whitelist` they **don't exist**)
 2.  `noblacklist ~/Documents/presentations` `blacklist ~/Documents`: does not work
 3.  whitelisting in profiles: new files are not saved (=> don't use for text editors, image editing software, ... )
-
-
-
-
+4.  Write fail-safe profiles: If someone decides to un-whitelist the wire profile, sensitive files should not be be visible inside the sandbox. For example for the wire profile, see [whitelist-noblacklist](https://github.com/netblue30/firejail/issues/2419#issuecomment-464938045)
+```
+noblacklist ${HOME}/.config/Wire
+mkdir ${HOME}/.config/Wire
+whitelist ${HOME}/.config/Wire
+```
