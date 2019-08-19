@@ -24,6 +24,9 @@ For some programs we had to relax the profile rules and remove some of the defau
 
 Follow the steps described for Firefox for a /opt install and Tor Browser for a /home install.
 We also have an AppImage example in Kdenlive. For a command-line application check youtube-dl.
+
+If you install software by yourself and not with a package-manager, _you_ need to update the software.
+To have the actual security-patches installed is even more important for a secore system than sandboxing and hardening.
 <div style="height:20px;">&nbsp;</div>
 
 # Applications
