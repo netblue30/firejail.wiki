@@ -1,9 +1,9 @@
-* [Profiles](https://github.com/netblue30/firejail/wiki/Creating-Profiles#general)
-  * [General](https://github.com/netblue30/firejail/wiki/Creating-Profiles#profiles)
-  * [Locations and Types](https://github.com/netblue30/firejail/wiki/Creating-Profiles#locations-and-types)
-  * [Difference of local vs global and full vs adaption profiles](https://github.com/netblue30/firejail/wiki/Creating-Profiles#Difference-of-local-vs-global-and-full-vs-adaption-profiles)
-  * [Steps for contributing your own profile](https://github.com/netblue30/firejail/wiki/Creating-Profiles#steps-for-contributing-your-own-profile)
-* [Common mistakes](https://github.com/netblue30/firejail/wiki/Creating-Profiles#common-mistakes)
+* [General](#general)
+* [Profiles](#profiles)
+  * [Locations and Types](#locations-and-types)
+  * [Difference of local vs global and full vs adaption profiles](#Difference-of-local-vs-global-and-full-vs-adaption-profiles)
+  * [Steps for contributing your own profile](#steps-for-contributing-your-own-profile)
+* [Common mistakes](#common-mistakes)
 
 ## General
 `/usr/local` or `/` are usually Firejail's installation paths.  
