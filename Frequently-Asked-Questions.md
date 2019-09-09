@@ -12,6 +12,7 @@
 * [How do I run Tor browser?](#how-do-i-run-tor-browser)
 * [How do I run VLC in a sandbox without network access?](#how-do-i-run-vlc-in-a-sandbox-without-network-access)
 * [Can you sandbox Steam games and Skype?](#can-you-sandbox-steam-games-and-skype)
+* [How do I enable plasma browser integration in firefox?](#how-do-i-enable-plasma-browser-integration-in-firefox)
 
 ## Known Problems
 * [A program isn't firejailed](#a-program-isnt-firejailed)
@@ -112,6 +113,14 @@ The best way to handle the command line switch is to place it in a `.local` file
 Support for Steam, Wine and Skype has been around since version 0.9.34. Quite a number of other closed-source programs are supported.
 
 Running ls /etc/firejail/*.profile will list all the security profiles distributed with Firejail. Programs not listed there, are handled by a very restrictive /etc/firejail/default.profile.
+
+## How do I enable plasma browser integration in firefox?
+
+Create a new file `~/.config/firejail/firefox.local` and add 
+```
+ignore nodbus
+private-bin plasma-browser-integration-host
+```
 
 <div style="height:20px;">&nbsp;</div>
  
