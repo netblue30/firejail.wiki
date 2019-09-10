@@ -116,11 +116,8 @@ Running ls /etc/firejail/*.profile will list all the security profiles distribut
 
 ## How do I enable plasma browser integration in firefox?
 
-Create a new file `~/.config/firejail/firefox.local` and add 
-```
-ignore nodbus
-private-bin plasma-browser-integration-host
-```
+Create a new file `~/.config/firejail/firefox.local` and add `ignore nodbus`.
+If you have `private-bin` enabled, you must also add `private-bin plasma-browser-integration-host`.
 
 <div style="height:20px;">&nbsp;</div>
  
