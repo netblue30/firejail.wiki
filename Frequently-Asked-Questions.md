@@ -15,7 +15,7 @@
 * [How do I enable plasma browser integration in firefox?](#how-do-i-enable-plasma-browser-integration-in-firefox)
 
 ## Known Problems
-* [OverlayFS features disabled for Linux kernel 4.19 and newer]
+* [OverlayFS features disabled for Linux kernel 4.19 and newer](#overlayfs-features-disabled-for-linux-kernel-419-and-newer)
 * [A program isn't firejailed](#a-program-isnt-firejailed)
 * [RTNETLINK error using "--net" option](#RTNETLINK-error)
 * [PulseAudio 7.0/8.0 issue](#pulseaudio-7080-issue)
