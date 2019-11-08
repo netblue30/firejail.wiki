@@ -15,6 +15,7 @@
 * [How do I enable plasma browser integration in firefox?](#how-do-i-enable-plasma-browser-integration-in-firefox)
 
 ## Known Problems
+* [OverlayFS features disabled for Linux kernel 4.19 and newer]
 * [A program isn't firejailed](#a-program-isnt-firejailed)
 * [RTNETLINK error using "--net" option](#RTNETLINK-error)
 * [PulseAudio 7.0/8.0 issue](#pulseaudio-7080-issue)
@@ -124,6 +125,10 @@ If you have `private-bin` enabled, you must also add `private-bin plasma-browser
 # Known Problems
 
 <div style="height:20px;">&nbsp;</div>
+
+## OverlayFS features disabled for Linux kernel 4.19 and newer
+
+Something changed in the kernel code, and we are not able to mount / filesystem in overlay. We are working on a fix.
 
 ## A program isn't firejailed
 
