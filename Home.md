@@ -27,3 +27,5 @@ Thanks!
 [Sandboxing Binary Software](./Sandboxing-Binary-Software) &mdash; [discussion](https://github.com/netblue30/firejail/issues/2755)
 
 [Frequently Asked Questions](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions) &mdash; [discussion](https://github.com/netblue30/firejail/issues/2792)
+
+[Developing Firejail](https://github.com/netblue30/firejail/wiki/Developing-Firejail) &mdash; discussion
