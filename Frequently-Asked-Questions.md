@@ -28,6 +28,7 @@
 * [Killing jailed process does not work](#cannot-kill-firejailed-program)
 * [Firefox crashing on Netflix, AMDGPU PRO, Nvidia closed source drivers](#firefox-crashing-on-netflix-amdgpu-pro-nvidia-closed-source-drivers)
 * [I’ve noticed the title bar in Firefox shows “(as superuser)”, is this normal?](#ive-noticed-the-title-bar-in-firefox-shows-as-superuser-is-this-normal)
+* [Media issues with firejail 0.9.62 under Arch](#media-issues-with-firejail-0962-under-arch)
 
 <div style="height:20px;">&nbsp;</div>
 
@@ -170,7 +171,9 @@ Firefox 60 doesn’t work with Firejail version 0.9.52 or older. Patched securit
 ## LibreOffice on Ubuntu 18.04
 
 LibreOffice crashes when sandboxed with Firejail version 0.9.52 in Ubuntu 18.04. A patched security profile for Firejail 0.9.52 is available in our [profile fixes section]. Another option is to install Firejail 0.9.54.
- 
+
+[profile fixes section]: https://github.com/netblue30/firejail/tree/master/etc-fixes 
+
 ## Cannot install new software while Firejail is running
 
 File blacklisted in a running jail cannot be removed from outside of jail. This causes serious inconvenience when using Firejail with long time running processes. For example, preventing user from updating system normally, as files like /bin/su, /bin/mount, /usr/bin/sudo are blacklisted by default. Also, admin commands for adding users and groups will fail.
@@ -205,4 +208,19 @@ The sandbox process itself runs as root. The application inside the sandbox runs
 
 The same problem was seen on other programs as well (VLC, Audacious, Transmission), and it is believed to be a bug in the window manager. You can find a very long discussion on the development site: https://github.com/netblue30/firejail/issues/258
 
-[profile fixes section]: https://github.com/netblue30/firejail/tree/master/etc-fixes
+## Media issues with firejail 0.9.62 under Arch
+
+FIX: Add `ld.so.conf,ld.so.conf.d,ld.so.preload` to the `private-etc` line of the profile,
+you can do this by createing a .local-file in `~/.config/firejail/PROFILE_NAME.local` with the following content.
+
+```
+private-etc ld.so.conf,ld.so.conf.d,ld.so.preload
+```
+
+References: 
+[#3147](https://github.com/netblue30/firejail/issues/3147)
+[#3157](https://github.com/netblue30/firejail/issues/3157)
+[#3158](https://github.com/netblue30/firejail/issues/3158)
+[#3150](https://github.com/netblue30/firejail/pull/3150)
+[`31772d81`](https://github.com/netblue30/firejail/commit/31772d81f534d1537736dbec02098a80544182d9)
+[`bc337e23`](https://github.com/netblue30/firejail/commit/bc337e2330730e8ed8f2673398b11f41b50ee04f)
