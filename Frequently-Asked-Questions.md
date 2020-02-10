@@ -29,6 +29,7 @@
 * [Firefox crashing on Netflix, AMDGPU PRO, Nvidia closed source drivers](#firefox-crashing-on-netflix-amdgpu-pro-nvidia-closed-source-drivers)
 * [I’ve noticed the title bar in Firefox shows “(as superuser)”, is this normal?](#ive-noticed-the-title-bar-in-firefox-shows-as-superuser-is-this-normal)
 * [Media issues with firejail 0.9.62 under Arch](#media-issues-with-firejail-0962-under-arch)
+* [3D acceleration with nVidia-Hardware](#3d-acceleration-with-nvidia-hardware)
 
 <div style="height:20px;">&nbsp;</div>
 
@@ -224,3 +225,7 @@ References:
 [#3150](https://github.com/netblue30/firejail/pull/3150)
 [`31772d81`](https://github.com/netblue30/firejail/commit/31772d81f534d1537736dbec02098a80544182d9)
 [`bc337e23`](https://github.com/netblue30/firejail/commit/bc337e2330730e8ed8f2673398b11f41b50ee04f)
+
+## 3D acceleration with nVidia-Hardware
+
+User with nVidia-Hardware may need to add `ignore nogroups` to `globals.local`, see [#3144](https://github.com/netblue30/firejail/issues/3144).
