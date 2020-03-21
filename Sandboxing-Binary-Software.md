@@ -19,7 +19,7 @@ No Linux security system ever, including Firejail, is or will be able to contain
 Integrating the program into your desktop and sandboxing is easy.
 If the program is already supported by Firejail, the sandbox will pick up the right profile from */etc/firejail* directory.
 If the program is not supported yet, the sandbox will use the default profile.
-The default profile (*/etc/firejail/default.profile*) is very restrictive.
+The default profile (*/etc/firejail/default.profile*) is very permissive.
 For some programs we had to relax the profile rules and remove some of the default features in order to get the program running.
 
 Follow the steps described for Firefox for a /opt install and Tor Browser for a /home install.
