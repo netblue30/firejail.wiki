@@ -8,7 +8,7 @@
 ## General 
 `~/.config/firejail/` is the place for user-defined profiles.  
 
-The default configuration starts any program with a profile in a sandbox. However a user can still run without firejail (`/usr/bin/firefox`) and use the commandline (`firejail --noprofile firefox`, `firejail --profile=myprofiel.profile firefox`). Likewise any local non-admin user may change firejail behavior by editing `~/.config/firejail`.
+The default configuration starts any program with a profile in a sandbox. However a user can still run without firejail (`/usr/bin/firefox`) and use the commandline (`firejail --noprofile firefox`, `firejail --profile=myprofiel firefox`). Likewise any local non-admin user may change firejail behavior by editing `~/.config/firejail`.
 
 ## Profiles
 
