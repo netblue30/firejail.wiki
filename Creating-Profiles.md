@@ -26,7 +26,7 @@ See [Locations and Types](https://github.com/netblue30/firejail/wiki/Creating-Pr
 
 ### Locations and Types
  
-Upon execution Firejail first looks in `~/.config/firejail/` for a profile and if it doesn't find one, it looks in `/etc/firejail`.  
+Upon execution Firejail first looks in `~/.config/firejail/` for a profile and if it doesn't find one, it looks in `/etc/firejail` (If firejail is self-compiled without --prefix=/usr, profiles are located under /usr/local/etc). 
 There are four types of profiles:
  1. Full profiles (`PROGRAM_NAME.profile`)  
     contain a whole profile  
