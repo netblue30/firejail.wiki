@@ -31,3 +31,5 @@ Thanks!
 [Restrict D-Bus](https://github.com/netblue30/firejail/wiki/Restrict-D-Bus) &mdash; [discussion](https://github.com/netblue30/firejail/issues/3349)
 
 [Developing Firejail](https://github.com/netblue30/firejail/wiki/Developing-Firejail) &mdash; discussion
+
+[Using firejail from git](https://github.com/netblue30/firejail/wiki/Using-firejail-from-git) &mdash; [discussion](https://github.com/netblue30/firejail/issues/3443)
