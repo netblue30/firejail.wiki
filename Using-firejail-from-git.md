@@ -2,7 +2,7 @@ There are different reasons why you would want to install firejail from its git 
 You want to have the latest profiles and features, and/or you want to contribute to firejail.
 
 + [Makefile](#Makefile)
-+ [ArchLinux](#ArchLinux)
++ [Arch Linux](#Arch Linux)
 + [Debian/Ubuntu](#Debian/Ubuntu)
 + [Fedora](#Fedora)
 
@@ -32,7 +32,7 @@ See `./configure --help` for additional flags like `--enable-apparmor`.
 + occasionally things might break
 + uninstalling can be complicated if you delete the repo or run `./configure` with other flags
 
-# ArchLinux
+# Arch Linux
 
 The [AUR firejail-git](https://aur.archlinux.org/packages/firejail-git/) package enables [AppArmor](https://wiki.archlinux.org/index.php/AppArmor) by default.
 
