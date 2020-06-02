@@ -2,7 +2,7 @@ There are different reasons why you would want to install firejail from its git 
 You want to have the latest profiles and features, and/or you want to contribute to firejail.
 
 + [Makefile](#Makefile)
-+ [Arch Linux](#Arch Linux)
++ [Arch Linux](#Arch%20Linux)
 + [Debian/Ubuntu](#Debian/Ubuntu)
 + [Fedora](#Fedora)
 
