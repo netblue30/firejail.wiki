@@ -1,12 +1,14 @@
-There are different reasons why you want to install firejail form its git source.
-You want to have the latest profiles and features, or you want to contribute to firejail.
+There are different reasons why you would want to install firejail from its git source.
+You want to have the latest profiles and features, and/or you want to contribute to firejail.
 
 + [Makefile](#Makefile)
++ [ArchLinux](#ArchLinux)
++ [Debian/Ubuntu](#Debian/Ubuntu)
 + [Fedora](#Fedora)
 
 # Makefile
 
-The easiest way to install firejail from git is to clone it and use configure+make to build and install it:
+The easiest way to install firejail from git is to clone the repo and use the 'traditional' configure+make steps to build and install it:
 
 ```
 git clone https://github.com/netblue30/firejail.git
@@ -21,19 +23,29 @@ See `./configure --help` for additional flags like `--enable-apparmor`.
 ## Pros
 
 + simple
-+ work on any distro
++ works on any distro
 
 ## Cons
 
-+ it is general dis-advised to bypass you package-manager when installing software
++ it is generally disadvised to bypass your package manager when installing software
++ needs frequent rebuilding
++ occasionally things might break
 + uninstalling can be complicated if you delete the repo or run `./configure` with other flags
+
+# ArchLinux
+
+The [AUR firejail-git](https://aur.archlinux.org/packages/firejail-git/) package enables [AppArmor](https://wiki.archlinux.org/index.php/AppArmor) by default.
+
+# Debian/Ubuntu
+
+[to do]
 
 # Fedora
 
 maintained by **@rusty-snake**
 
-Fedora use rpm packages to install software, it also use SELinux by default.
-That's why we want to build a rpm and enable SELinux-labeling support in firejail.
+Fedora uses rpm packages to install software, it also uses SELinux by default.
+That's why we want to build an rpm and enable SELinux-labeling support in firejail.
 
 - First you need to install some packages to build the rpm and clone the firejail git-repo:
 ```bash
@@ -108,8 +120,8 @@ make install-strip DESTDIR=%{buildroot}
 
 </details>
 
-- In order to build a rpm you need some directories, you can setup these directories using `rpmdev-setuptree`,
-but we are going here to setup these directories in a custom place.
+- In order to build an rpm you need some directories, which you can create using `rpmdev-setuptree`;
+but we are going to setup these directories in a custom location.
 
 ```bash
 TOPDIR=$(mktemp -dt firejail-build.XXXXXX)
@@ -121,21 +133,21 @@ SRPMDIR=$(rpm --define "_topdir $TOPDIR" --eval %_srcrpmdir)
 
 mkdir -p "$BUILDDIR" "$RPMDIR" "$SOURCEDIR" "$SPECDIR" "$SRPMDIR"
 ```
-This creates a directory named `firejail-build.XXXXXX` (where the `X`s are random) under `$TMPDIR` or `/tmp` as fallback. And the sub-directories as defined by the corresponding rpm macros.
+This creates a directory named `firejail-build.XXXXXX` (where the `X`s are random) under `$TMPDIR` or `/tmp` as fallback. The sub-directories will be created in accordance with the corresponding rpm macros.
 
-- You can then create the spec file in `$SPECDIR` and create a tar.gz archive with the source-code.
+- You can now create the spec file in `$SPECDIR` and produce a tar.gz archive containing the source-code.
 
 ```
 $ tar --exclude-vcs-ignore --exclude="./.git" --exclude="./test" --create --gzip --file "$SOURCEDIR/firejail.tar.gz" .
 ```
 
-- And then you can start building the rpm:
+- Start building the rpm:
 
 ```
 $ rpmbuild --nodebuginfo --quiet --define "_topdir $TOPDIR" -bb "$SPECDIR"/firejail.spec
 ```
 
-- Once finish, you can install it:
+- Install the firejail rpm package:
 ```
 $ sudo dnf install "$RPMDIR"/x86_64/firejail-*.rpm
 ```
@@ -144,7 +156,7 @@ That's it!
 
 ### Automation
 
-You don't want to do these setps every time, you let a shell-script do the work for you.
+Create a shell script to automate the build process.
 
 <details><summary> build-firejail-rpm.sh </summary>
 
