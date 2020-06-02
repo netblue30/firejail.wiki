@@ -28,7 +28,7 @@ See `./configure --help` for additional flags like `--enable-apparmor`.
 ## Cons
 
 + it is generally disadvised to bypass your package manager when installing software
-+ needs frequent rebuilding
++ needs frequent rebuilding (using [ccache](https://wiki.archlinux.org/index.php/Ccache) can significantly speed-up the build process)
 + occasionally things might break
 + uninstalling can be complicated if you delete the repo or run `./configure` with other flags
 
