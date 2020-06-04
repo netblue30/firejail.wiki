@@ -18,7 +18,7 @@ make
 sudo make install
 ```
 
-See `./configure --help` for additional flags like `--enable-apparmor`.
+See `./configure --help` for additional flags like `--enable-apparmor` or `--enable-selinux`.
 
 ## Pros
 
@@ -38,7 +38,43 @@ The [AUR firejail-git](https://aur.archlinux.org/packages/firejail-git/) package
 
 # Debian/Ubuntu
 
-[to do]
+- Prepare your build environment
+
+You will always need to install _git_ and _gcc_ compiler.
+
+For **AppArmor** support, installing _libapparmor-dev_ and _pkg-config_ are required:
+
+```bash
+$ sudo apt-get install git build-essential libapparmor-dev pkg-config
+```
+
+For **SELinux** support, installing _libselinux1-dev_ and _pkg-config_ are required:
+
+```bash
+$ sudo apt-get install git build-essential libselinux1-dev pkg-config
+```
+
+- Full manual setup (installed files will not be manageable via apt or GUI frontends)
+
+With AppArmor:
+
+```bash
+$ git clone https://github.com/netblue30/firejail.git
+$ cd firejail
+$ ./configure --enable-apparmor --prefix=/usr && make && sudo make install-strip
+```
+
+With SELinux:
+
+```bash
+$ git clone https://github.com/netblue30/firejail.git
+$ cd firejail
+$ ./configure --enable-selinux --prefix=/usr && make && sudo make install-strip
+```
+
+- Scripted setup (create and install deb files)
+
+Copy [update_deb.sh](https://github.com/netblue30/firejail/blob/master/contrib/update_deb.sh) script from contrib to a local directory and make it executable. The script enables AppArmor support by default and installs the firejail deb files via dpkg. You can use this script for updating your firejail from git installation.
 
 # Fedora
 
