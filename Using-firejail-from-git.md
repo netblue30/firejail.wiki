@@ -15,7 +15,7 @@ git clone https://github.com/netblue30/firejail.git
 cd firejail
 ./configure --prefix=/usr
 make
-sudo make install
+sudo make install-strip
 ```
 
 See `./configure --help` for additional flags like `--enable-apparmor` or `--enable-selinux`.
@@ -26,7 +26,7 @@ cd firejail
 git pull
 ./configure --prefix=/usr 
 make
-sudo make install
+sudo make install-strip
 ```
 
 Some more lines can be added to implement hardening measures as explained [here](https://firejail.wordpress.com/documentation-2/basic-usage/#suid):
