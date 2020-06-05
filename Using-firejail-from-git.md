@@ -20,6 +20,33 @@ sudo make install
 
 See `./configure --help` for additional flags like `--enable-apparmor` or `--enable-selinux`.
 
+Note that `git clone` gets you a local copy of an existing remote repository. In order to _update_ that local copy with new commits from the repository you can use `git pull`:
+```
+cd firejail
+git pull
+./configure --prefix=/usr 
+make
+sudo make install
+```
+
+Some more lines can be added to implement hardening measures as explained [here](https://firejail.wordpress.com/documentation-2/basic-usage/#suid):
+
+```
+sudo sed -i 's/# force-nonewprivs no/force-nonewprivs yes/' /etc/firejail/firejail.config
+
+sudo groupadd firejail
+sudo chown -c root:firejail /usr/bin/firejail
+sudo chmod -c 4750 /usr/bin/firejail
+sudo usermod -a -G firejail $USER
+
+sudo firecfg
+```
+If you want to explicitly exclude some applications from being sandboxed by Firejail you can add something like:
+```
+sudo rm /usr/local/bin/VirtualBox
+```
+
+
 ## Pros
 
 + simple
