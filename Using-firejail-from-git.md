@@ -100,9 +100,9 @@ $ cd firejail
 $ ./configure --enable-selinux --prefix=/usr && make && sudo make install-strip
 ```
 
-- Scripted setup (create and install deb files)
+- Scripted setup (create and install deb file)
 
-Copy [update_deb.sh](https://github.com/netblue30/firejail/blob/master/contrib/update_deb.sh) script from contrib to a local directory and make it executable. The script enables AppArmor support by default and installs the firejail deb files via dpkg. You can use this script for updating your firejail from git installation.
+Copy [update_deb.sh](https://github.com/netblue30/firejail/blob/master/contrib/update_deb.sh) script from contrib to a local directory and make it executable. The script enables AppArmor support by default and installs the firejail deb file via dpkg. If you need/want other configuration options, edit the script accordingly. You can use this script for updating your firejail from git installation.
 
 # Fedora
 
