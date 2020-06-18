@@ -167,11 +167,11 @@ It is recommended to copy-paste links from with application with the hyperlink i
 
 ## Firefox 60 problems
 
-Firefox 60 doesn’t work with Firejail version 0.9.52 or older. Patched security profiles for are available for Firejail versions 0.9.38.x (LST) and 0.9.52. You can find them in our [profile fixes section]. Another option is to install Firejail 0.9.54.
+Firefox 60 doesn’t work with Firejail version 0.9.52 or older. Patched security profiles for are available for Firejail versions 0.9.38.x (LST) and 0.9.52. You can find them in our [profile fixes section]. Another option is to install a [newer version of Firejail](https://github.com/netblue30/firejail#installing).
  
 ## LibreOffice on Ubuntu 18.04
 
-LibreOffice crashes when sandboxed with Firejail version 0.9.52 in Ubuntu 18.04. A patched security profile for Firejail 0.9.52 is available in our [profile fixes section]. Another option is to install Firejail 0.9.54.
+LibreOffice crashes when sandboxed with Firejail version 0.9.52 in Ubuntu 18.04. A patched security profile for Firejail 0.9.52 is available in our [profile fixes section]. Another option is to install a [newer version of Firejail](https://github.com/netblue30/firejail#installing).
 
 [profile fixes section]: https://github.com/netblue30/firejail/tree/master/etc-fixes 
 
