@@ -48,11 +48,11 @@ We use the latest Linux kernel security features, such as namespaces and seccomp
 
 ## How does it compare with AppArmor?
 
-Firejail uses private mount namespaces to achieve similar access controls compared to AppArmor and capability restrictions are also similar. In addition to those, Firejail can set up system call filtering with seccomp and restrict networking. Unlike firejail, AppArmor can restrict mapping of files to memory. AppArmor's available features can vary widely across kernel versions and distros. Firejail also is executing SUID, elevating user's privileges temporarily, to for example setup mounts, which can be an attack vector.
+Firejail uses private mount namespaces to achieve similar access controls compared to AppArmor and capability restrictions are also similar. In addition to those, Firejail can set up system call filtering with seccomp and restrict networking. Unlike Firejail, AppArmor can restrict mapping of files to memory. AppArmor's available features can vary widely across kernel versions and distros. Firejail also is executing SUID, elevating user's privileges temporarily, to for example setup mounts, which can be an attack vector.
 
-It is recommended to only use AppArmor OR firejail but not both at the same time for the same app. If you set tight AppArmor profile already then you may want stick with it. 
+It is recommended to only use AppArmor OR Firejail but not both at the same time for the same app. If you set tight AppArmor profile already then you may want stick with it. 
 
-In general to use both for a particular app, you will need to modify the pre-packaged app profiles for both AppArmor and firejail to get them to work together. You need to add more privileges in AppArmor than is needed without firejail, and you need to use less firejail features otherwise it would be broken with AppArmor. Many times they will cancel each out rather than complement. We have multiple reports about broken apps when AppArmor and firejail are used at the same time.
+In general to use both for a particular app, you will need to modify the pre-packaged app profiles for both AppArmor and Firejail to get them to work together. You need to add more privileges in AppArmor than is needed without Firejail, and you need to use less Firejail features otherwise it would be broken with AppArmor. Many times they will cancel each out rather than complement. We have multiple reports about broken apps when AppArmor and Firejail are used at the same time.
 
 Keep in mind that AppArmor is mandatory when enabled while firejail can be easily circumvented (intentionally or not).  It should be possible to use Firejail just for seccomp and network control, those can not conflict with prepackaged AppArmor. See [#2248](https://github.com/netblue30/firejail/issues/2248) for a discussion on this.
  
@@ -100,11 +100,11 @@ See [Tor Browser home install](https://github.com/netblue30/firejail/wiki/Sandbo
 
 ## How do I run VLC in a sandbox without network access?
 
---net=none command line switch installs a new TCP/IP stack in your sandbox. The stack is not connected to any external interface. For the programs running inside, the sandbox looks like a computer without any Ethernet interface.
+`--net=none` command line switch installs a new TCP/IP stack in your sandbox. The stack is not connected to any external interface. For the programs running inside, the sandbox looks like a computer without any Ethernet interface.
 `````
     $ firejail --net=none vlc
 `````
-The best way to handle the command line switch is to place it in a `.local` file in `~/.config/firejail`. Create a vlc.local text file in this directory, with the following content:
+The best way to handle the command line switch is to place it in a `.local` file in `~/.config/firejail`. Create a `vlc.local` text file in this directory, with the following content:
 `````
     $ cat ~/.config/firejail/vlc.local
     net none
@@ -115,9 +115,9 @@ The best way to handle the command line switch is to place it in a `.local` file
 
 Support for Steam, Wine and Skype has been around since version 0.9.34. Quite a number of other closed-source programs are supported.
 
-Running `ls /etc/firejail/*.profile` will list all the security profiles distributed with Firejail. Programs not listed there, are handled by a very restrictive /etc/firejail/default.profile.
+Running `ls /etc/firejail/*.profile` will list all the security profiles distributed with Firejail. Applications that do not have a profile will use the default profile (`/etc/firejail/default.profile`).
 
-## How do I enable plasma browser integration in firefox?
+## How do I enable plasma browser integration in Firefox?
 
 Create a new file `~/.config/firejail/firefox.local` and add `ignore nodbus`.
 If you have `private-bin` enabled, you must also add `private-bin plasma-browser-integration-host`.
@@ -134,9 +134,8 @@ Something changed in the kernel code, and we are not able to mount / filesystem 
 
 ## A program isn't firejailed
 
-`firejail --list` does not show the running program to be inside a firejail sandbox.
-First make sure you have run `sudo firecfg`. If this didn't work, create a symlink by your own (`ln -s /usr/bin/firejail /usr/local/bin/PROGRAM`) or edit the `Exec` line in the .desktop file of the program if it is a grafical program.
-If your program is installed under /opt you need to use `firejail /opt/foo/bar` in the terminal/.desktop file.
+`firejail --list` does not show the running program to be inside a Firejail sandbox.
+First make sure you have run `firecfg` as root. If this didn't work, create a symlink manually (`ln -s /usr/bin/firejail /usr/local/bin/PROGRAM`). Additionally, adding an alias in your shell or modifying the `Exec` line in your `.desktop` file will work, too. Only edit the `.desktop` file if you know what you are doing.
 
 ## RTNETLINK error
 
@@ -157,7 +156,7 @@ If you have problems with PulseAudio 9.x use the previous fix, or configure `ena
 
 ## Browser mailto and mail programs attachments do not work
 
-Mailto usually uses dbus and is thus disabled by default. Create local profiles with content `ignore ndbus` for firefox or chromium as in [#2795](https://github.com/netblue30/firejail/issues/2795) and [#1718](https://github.com/netblue30/firejail/issues/1718).  
+Mailto usually uses dbus and is thus disabled by default. Create local profiles with content `ignore ndbus` for Firefox or Chromium as in [#2795](https://github.com/netblue30/firejail/issues/2795) and [#1718](https://github.com/netblue30/firejail/issues/1718).  
 Mail programs do not need interaction with all of the filesystem. For downloads by mail programs or attachments use alike commands to thunderbird (`firejail --whitelist=~/Downloads/thunderbird thunderbird`) in a shell script or the whitelist in local profiles.
 
 ## Cannot open hyperlink with web browser using another application
@@ -177,7 +176,7 @@ LibreOffice crashes when sandboxed with Firejail version 0.9.52 in Ubuntu 18.04.
 
 ## Cannot install new software while Firejail is running
 
-File blacklisted in a running jail cannot be removed from outside of jail. This causes serious inconvenience when using Firejail with long time running processes. For example, preventing user from updating system normally, as files like /bin/su, /bin/mount, /usr/bin/sudo are blacklisted by default. Also, admin commands for adding users and groups will fail.
+Files blacklisted in a running jail cannot be removed from outside of jail. This causes a serious inconvenience when using Firejail with long time running processes. For example, preventing user from updating system normally, as files like `/bin/su`, `/bin/mount`, `/usr/bin/sudo` are blacklisted by default. Also, admin commands for adding users and groups will fail.
 
 Firejail implements blacklisting by mounting an empty, read-only file or directory on top of the original file. The kernel, at least the older kernels, will refuse to delete the file because it is a mount point in some other place in the system.
 
@@ -185,7 +184,7 @@ The problem is fixed in Linux kernels 3.18 or newer.
  
 ## Cannot connect to ibus-daemon in a new network namespace
 
-ibus-daemon is used to change the system language, for example to switch between English (US) input and Japanese inputs. In a sandbox using a new network namespace ibus-daemon socket is disabled and keyboard switching capability is lost.
+`ibus-daemon` is used to change the system language, for example to switch between English (US) input and Japanese inputs. In a sandbox using a new network namespace ibus-daemon socket is disabled and keyboard switching capability is lost.
 
 ## Cannot kill firejailed program
 
@@ -205,7 +204,7 @@ We are still working on these problems. From what we’ve seen so far, these pro
 
 ## I’ve noticed the title bar in Firefox shows “(as superuser)”, is this normal?
 
-The sandbox process itself runs as root. The application inside the sandbox runs as a regular user. “ps aux | grep firefox” reports Firefox process running as a regular user.
+The sandbox process itself runs as root. The application inside the sandbox runs as a regular user. `ps aux | grep firefox` reports Firefox process running as a regular user.
 
 The same problem was seen on other programs as well (VLC, Audacious, Transmission), and it is believed to be a bug in the window manager. You can find a very long discussion on the development site: https://github.com/netblue30/firejail/issues/258
 
@@ -218,7 +217,7 @@ you can do this by creating a .local-file in `~/.config/firejail/PROFILE_NAME.lo
 private-etc ld.so.conf,ld.so.conf.d,ld.so.preload
 ```
 
-References: 
+References:
 [#3147](https://github.com/netblue30/firejail/issues/3147)
 [#3157](https://github.com/netblue30/firejail/issues/3157)
 [#3158](https://github.com/netblue30/firejail/issues/3158)
