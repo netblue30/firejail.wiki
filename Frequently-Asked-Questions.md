@@ -115,7 +115,7 @@ The best way to handle the command line switch is to place it in a `.local` file
 
 Support for Steam, Wine and Skype has been around since version 0.9.34. Quite a number of other closed-source programs are supported.
 
-Running ls /etc/firejail/*.profile will list all the security profiles distributed with Firejail. Programs not listed there, are handled by a very restrictive /etc/firejail/default.profile.
+Running `ls /etc/firejail/*.profile` will list all the security profiles distributed with Firejail. Programs not listed there, are handled by a very restrictive /etc/firejail/default.profile.
 
 ## How do I enable plasma browser integration in firefox?
 
@@ -144,7 +144,7 @@ If your program is installed under /opt you need to use `firejail /opt/foo/bar` 
 
 ## PulseAudio 7.0/8.0 issue
 
-The srbchannel IPC mechanism, introduced in PulseAudio 6.0, was enabled by default in release 7.0. Many Linux users are reporting sound problems when running applications in Firejail sandbox. It affects among others Ubuntu 16.04 and Mint users. This problem was fixed PulseAudio version 9.0. Run “firecfg --fix” in a terminal or apply the following configuration to mask the problem:
+The srbchannel IPC mechanism, introduced in PulseAudio 6.0, was enabled by default in release 7.0. Many Linux users are reporting sound problems when running applications in Firejail sandbox. It affects among others Ubuntu 16.04 and Mint users. This problem was fixed PulseAudio version 9.0. Run `firecfg --fix` in a terminal or apply the following configuration to mask the problem:
 `````
     $ mkdir -p ~/.config/pulse
     $ cd ~/.config/pulse
@@ -153,7 +153,7 @@ The srbchannel IPC mechanism, introduced in PulseAudio 6.0, was enabled by defau
 `````
 A logout/login is required for the changes to take effect.
 
-If you have problems with PulseAudio 9.x use the previous fix, or configure “enable-memfd = yes” in /etc/pulse/daemon.conf.
+If you have problems with PulseAudio 9.x use the previous fix, or configure `enable-memfd = yes` in /etc/pulse/daemon.conf.
 
 ## Browser mailto and mail programs attachments do not work
 
@@ -162,7 +162,7 @@ Mail programs do not need interaction with all of the filesystem. For downloads 
 
 ## Cannot open hyperlink with web browser using another application
 
-It is recommended to copy-paste links from with application with the hyperlink into an already running web browser. This will always be the safest bet, allbeit not very user-friendly. See [#2228](https://github.com/netblue30/firejail/issues/2228) and [#2047](https://github.com/netblue30/firejail/issues/2047)
+It is recommended to copy-paste links from with application with the hyperlink into an already running web browser. This will always be the safest bet, albeit not very user-friendly. See [#2228](https://github.com/netblue30/firejail/issues/2228) and [#2047](https://github.com/netblue30/firejail/issues/2047)
 
 
 ## Firefox 60 problems
@@ -189,7 +189,7 @@ ibus-daemon is used to change the system language, for example to switch between
 
 ## Cannot kill firejailed program
 
-Check namespace support like for killall (command option --ns) and adapt the command for `firejail --tree` output. 
+Check namespace support like for killall (command option `--ns`) and adapt the command for `firejail --tree` output. 
  
 ## Firefox crashing on Netflix, AMDGPU PRO, Nvidia closed source drivers
 
@@ -212,7 +212,7 @@ The same problem was seen on other programs as well (VLC, Audacious, Transmissio
 ## Media issues with firejail 0.9.62 under Arch
 
 FIX: Add `ld.so.conf,ld.so.conf.d,ld.so.preload` to the `private-etc` line of the profile,
-you can do this by createing a .local-file in `~/.config/firejail/PROFILE_NAME.local` with the following content.
+you can do this by creating a .local-file in `~/.config/firejail/PROFILE_NAME.local` with the following content.
 
 ```
 private-etc ld.so.conf,ld.so.conf.d,ld.so.preload
