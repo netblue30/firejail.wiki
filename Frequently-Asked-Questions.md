@@ -54,7 +54,7 @@ It is recommended to only use AppArmor OR Firejail but not both at the same time
 
 In general to use both for a particular app, you will need to modify the pre-packaged app profiles for both AppArmor and Firejail to get them to work together. You need to add more privileges in AppArmor than is needed without Firejail, and you need to use less Firejail features otherwise it would be broken with AppArmor. Many times they will cancel eachother out rather than be complementary. We have multiple reports about broken apps when AppArmor and Firejail are used at the same time.
 
-Keep in mind that AppArmor is mandatory when enabled while firejail can be easily circumvented (intentionally or not).  It should be possible to use Firejail just for seccomp and network control, those can not conflict with prepackaged AppArmor. See [#2248](https://github.com/netblue30/firejail/issues/2248) for a discussion on this.
+Keep in mind that AppArmor is mandatory when enabled while Firejail can be easily circumvented (intentionally or not).  It should be possible to use Firejail just for seccomp and network control, those can not conflict with prepackaged AppArmor. See [#2248](https://github.com/netblue30/firejail/issues/2248) for a discussion on this.
  
 
 ## How does it compare with Docker, LXC, nspawn?
@@ -63,7 +63,7 @@ Docker, LXC and nspawn are container managers. A container is a separate root fi
 
 Containers and sandboxes use the same Linux kernel technology, Linux namespaces. The developer focus is different. Containers target the virtualization market, while sandboxes focus on application security.
 
-(2018-05-28) Docker and firejail use similar features like namespaces, seccomp, capabilities. This means firejail is unable to create its own sandbox when run inside docker. See [#1956](https://github.com/netblue30/firejail/issues/1956#issuecomment-391660354).
+(2018-05-28) Docker and Firejail use similar features like namespaces, seccomp, capabilities. This means Firejail is unable to create its own sandbox when run inside docker. See [#1956](https://github.com/netblue30/firejail/issues/1956#issuecomment-391660354).
  
 
 ## What is the overhead of the sandbox?
