@@ -109,6 +109,8 @@ The best way to handle the command line switch is to place it in a `.local` file
     $ cat ~/.config/firejail/vlc.local
     net none
 `````
+
+See also: https://github.com/netblue30/firejail/wiki/Creating-overrides
  
 
 ## Can you sandbox Steam games and Skype?
