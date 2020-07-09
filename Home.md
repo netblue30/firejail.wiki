@@ -26,6 +26,8 @@ Thanks!
 
 [Sandboxing Binary Software](./Sandboxing-Binary-Software) &mdash; [discussion](https://github.com/netblue30/firejail/issues/2755)
 
+[Creating overrides](https://github.com/netblue30/firejail/wiki/Creating-overrides) &mdash; [discussion](https://github.com/netblue30/firejail/issues/3504)
+
 [Frequently Asked Questions](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions) &mdash; [discussion](https://github.com/netblue30/firejail/issues/2792)
 
 [Restrict D-Bus](https://github.com/netblue30/firejail/wiki/Restrict-D-Bus) &mdash; [discussion](https://github.com/netblue30/firejail/issues/3349)
