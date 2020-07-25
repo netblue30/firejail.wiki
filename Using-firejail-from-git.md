@@ -131,7 +131,8 @@ License:        GPLv2+
 URL:            https://github.com/netblue30/firejail
 Source0:        %{name}.tar.gz
 
-BuildRequires: libselinux-devel
+Recommends:     xdg-dbus-proxy
+BuildRequires:  libselinux-devel
 
 %description
 Firejail is a SUID sandbox program that reduces the risk of security
@@ -264,7 +265,8 @@ License:        GPLv2+
 URL:            https://github.com/netblue30/firejail
 Source0:        %{name}.tar.gz
 
-BuildRequires: libselinux-devel
+Recommends:     xdg-dbus-proxy
+BuildRequires:  libselinux-devel
 
 %description
 Firejail is a SUID sandbox program that reduces the risk of security
@@ -335,3 +337,4 @@ rm "$RPM"
 + <https://docs.fedoraproject.org/en-US/quick-docs/creating-rpm-packages/>
 + <https://fedoramagazine.org/how-rpm-packages-are-made-the-spec-file/>
 + <https://rpm-packaging-guide.github.io/>
++ <https://gist.github.com/rusty-snake/95e40fb9449b6b36c8371d77e7048683>
