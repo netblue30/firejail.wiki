@@ -7,7 +7,7 @@ Legend
 - :exclamation: : possible unwanted things, but no escape
 - :heavy_check_mark: : every things fine, no risk
 
-| name | flags | notes | capabilitys | Policy |
+| name | flags | notes | capabilities | Policy |
 | ---- | ----- | ----- | ----------- | ------ |
 | `ca.desrt.dconf` | :shield: :boom: | | Write to the dconf database. | All profiles using dconf, no others. |
 | `org.freedesktop.Notifications` | :warning: :boom: :exclamation: | This is :heavy_check_mark: for GNOME >= 3.36.1 | | |
