@@ -14,6 +14,8 @@ Create `~/.config/firejail` if it does not exist. If you would like to add a glo
 
 The override file has to be named appropriately. If you want to create an override for `firefox.profile`, the override file has to be `firefox.local`.
 
+Use `globals.local` to affect **every** profile.
+
 ## Common overrides
 
 ### Disallow network access for an application
