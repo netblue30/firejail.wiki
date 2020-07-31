@@ -49,7 +49,7 @@ blacklist ~/MyPictures
 nowhitelist /mydisk/videos
 blacklist /mydisk/videos
 
-nowhitelist /myimportant.file
+nowhitelist /srv/myimportant.file
 blacklist /srv/myimportant.file
 ```
 
