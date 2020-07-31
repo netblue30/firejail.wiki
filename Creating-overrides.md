@@ -33,11 +33,12 @@ noblacklist ~/MyPictures
 whitelist /mydisk/videos
 noblacklist /mydisk/videos
 
-whitelist /myimportant.file
-noblacklist /myimportant.file
+whitelist /srv/myimportant.file
+noblacklist /srv/myimportant.file
 ```
 
-Some profiles use whitelisting instead of blacklisting, specifying both directives ensures that one of them will match.
+**IMPORTANT**: Do **NOT**  use `whitelist` for non-whitelisting profiles. It will break the profile.
+If a profile does not contain `include whitelist-common.inc`, it is not a whitelisting profile and **will** break.
 
 ### Disallow access to a file or directory
 
@@ -49,7 +50,7 @@ nowhitelist /mydisk/videos
 blacklist /mydisk/videos
 
 nowhitelist /myimportant.file
-blacklist /myimportant.file
+blacklist /srv/myimportant.file
 ```
 
 Depending on the profile, the file or directory will still be visible but not accessible.
