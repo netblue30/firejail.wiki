@@ -53,7 +53,7 @@ nowhitelist /srv/myimportant.file
 blacklist /srv/myimportant.file
 ```
 
-Depending on the profile, the file or directory will still be visible but not accessible.
+If the profile does not contain `include whitelist-common.inc`, the file or directory will still be visible but not accessible.
 
 ### Ignore a specific directive
 
