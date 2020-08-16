@@ -155,12 +155,13 @@ The srbchannel IPC mechanism, introduced in PulseAudio 6.0, was enabled by defau
 `````
 A logout/login is required for the changes to take effect.
 
-If you have problems with PulseAudio 9.x use the previous fix, or configure `enable-memfd = yes` in /etc/pulse/daemon.conf.
+If you have problems with PulseAudio 9.x use the previous fix, or configure `enable-memfd = yes` in `/etc/pulse/daemon.conf`.
 
 ## Browser mailto and mail programs attachments do not work
 
-Mailto usually uses dbus and is thus disabled by default. Create local profiles with content `ignore nodbus` for Firefox or Chromium as in [#2795](https://github.com/netblue30/firejail/issues/2795) and [#1718](https://github.com/netblue30/firejail/issues/1718).  
-Mail programs do not need interaction with all of the filesystem. For downloads by mail programs or attachments use alike commands to Thunderbird (`firejail --whitelist=~/Downloads/thunderbird thunderbird`) in a shell script or the whitelist in local profiles.
+Mailto usually uses dbus and is thus disabled by default. [Create a local override](https://github.com/netblue30/firejail/wiki/Creating-overrides#ignore-a-specific-directive) and add `ignore nodbus` to the Firefox or Chromium override file as in [#2795](https://github.com/netblue30/firejail/issues/2795) and [#1718](https://github.com/netblue30/firejail/issues/1718).
+
+Mail programs do not need to interact with the entirety of the filesystem. You may want to [allow access](https://github.com/netblue30/firejail/wiki/Creating-overrides#allow-access-to-a-file-or-directory) to a single directory for attachments and other downloads.
 
 ## Cannot open hyperlink with web browser using another application
 
