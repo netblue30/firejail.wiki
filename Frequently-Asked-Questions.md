@@ -159,7 +159,7 @@ If you have problems with PulseAudio 9.x use the previous fix, or configure `ena
 
 ## Browser mailto and mail programs attachments do not work
 
-Mailto usually uses dbus and is thus disabled by default. Create local profiles with content `ignore ndbus` for Firefox or Chromium as in [#2795](https://github.com/netblue30/firejail/issues/2795) and [#1718](https://github.com/netblue30/firejail/issues/1718).  
+Mailto usually uses dbus and is thus disabled by default. Create local profiles with content `ignore nodbus` for Firefox or Chromium as in [#2795](https://github.com/netblue30/firejail/issues/2795) and [#1718](https://github.com/netblue30/firejail/issues/1718).  
 Mail programs do not need interaction with all of the filesystem. For downloads by mail programs or attachments use alike commands to thunderbird (`firejail --whitelist=~/Downloads/thunderbird thunderbird`) in a shell script or the whitelist in local profiles.
 
 ## Cannot open hyperlink with web browser using another application
