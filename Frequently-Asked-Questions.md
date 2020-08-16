@@ -160,7 +160,7 @@ If you have problems with PulseAudio 9.x use the previous fix, or configure `ena
 ## Browser mailto and mail programs attachments do not work
 
 Mailto usually uses dbus and is thus disabled by default. Create local profiles with content `ignore nodbus` for Firefox or Chromium as in [#2795](https://github.com/netblue30/firejail/issues/2795) and [#1718](https://github.com/netblue30/firejail/issues/1718).  
-Mail programs do not need interaction with all of the filesystem. For downloads by mail programs or attachments use alike commands to thunderbird (`firejail --whitelist=~/Downloads/thunderbird thunderbird`) in a shell script or the whitelist in local profiles.
+Mail programs do not need interaction with all of the filesystem. For downloads by mail programs or attachments use alike commands to Thunderbird (`firejail --whitelist=~/Downloads/thunderbird thunderbird`) in a shell script or the whitelist in local profiles.
 
 ## Cannot open hyperlink with web browser using another application
 
@@ -213,8 +213,8 @@ The same problem was seen on other programs as well (VLC, Audacious, Transmissio
 
 ## Media issues with firejail 0.9.62 under Arch
 
-FIX: Add `ld.so.conf,ld.so.conf.d,ld.so.preload` to the `private-etc` line of the profile,
-you can do this by creating a .local-file in `~/.config/firejail/PROFILE_NAME.local` with the following content.
+Fix: Add `ld.so.conf,ld.so.conf.d,ld.so.preload` to the `private-etc` line of the profile,
+you can do this by creating a `.local` file in `~/.config/firejail/PROFILE_NAME.local` with the following content:
 
 ```
 private-etc ld.so.conf,ld.so.conf.d,ld.so.preload
@@ -230,4 +230,4 @@ References:
 
 ## 3D acceleration with nVidia-Hardware
 
-User with nVidia-Hardware may need to add `ignore nogroups` to `globals.local`, see [#3144](https://github.com/netblue30/firejail/issues/3144).
+Users with NVIDIA hardware may need to add `ignore nogroups` to `globals.local`, see [#3144](https://github.com/netblue30/firejail/issues/3144).
