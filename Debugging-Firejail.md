@@ -1,4 +1,3 @@
-## Debugging Tips
 Firejail can be a little more difficult to debug because it is a setuid binary.
 
 ### GDB
