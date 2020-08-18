@@ -1,11 +1,11 @@
-Firejail can restrict the D-Bus access to only allow access to whitelisted names. See tha man-pages for more details. This table shows evaluations of certain names.
+Firejail can restrict the D-Bus access to only allow access to whitelisted names. See the manual pages for more details. This table shows evaluations of certain names.
 
 Legend
-- :warning: : you don't get what you expect
-- :shield: : access to sensitive things (e.g. passwords, keyring, ...)
-- :boom: : (theoretical) can be used to escape the sandbox
-- :exclamation: : possible unwanted things, but no escape
-- :heavy_check_mark: : every things fine, no risk
+- :warning: : You do not get what you expect
+- :shield: : Access to sensitive things (e.g. passwords, keyring, ...)
+- :boom: : Can be used to escape the sandbox (in theory)
+- :exclamation: : Potentially unwanted things, but no sandbox escape is possible
+- :heavy_check_mark: : Everything is fine, there is no risk
 
 | name | flags | notes | capabilities | Policy |
 | ---- | ----- | ----- | ----------- | ------ |
@@ -16,7 +16,7 @@ Legend
 | `org.gnome.OnlineAccounts` | :shield: | | | |
 | `org.gnome.ScreenSaver` | :warning: :boom: :exclamation: | | | |
 | `org.gnome.SessionManager` | :exclamation: | | | |
-| `org.gnome.SettingsDaemon.Color` | :heavy_check_mark: | | NightMode (Screen temperatur) interaction. | |
+| `org.gnome.SettingsDaemon.Color` | :heavy_check_mark: | | NightMode (Screen temperature) interaction. | |
 | `org.gnome.Shell` | :boom: | | | |
 | `org.gnome.Shell.Extensions` | :boom: | | (un)install/update/enable/disable gnome-shell extensions | |
 | `org.gnome.Shell.Notifications` | :heavy_check_mark: | | Show native notifications | |
