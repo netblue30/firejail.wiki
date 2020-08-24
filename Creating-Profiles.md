@@ -26,20 +26,21 @@ See [Locations and Types](https://github.com/netblue30/firejail/wiki/Creating-Pr
 
 ### Locations and Types
  
-Upon execution Firejail first looks in `~/.config/firejail/` for a profile and if it doesn't find one, it looks in `/etc/firejail` (If firejail is self-compiled without `--prefix=/usr`, profiles are located under `/usr/local/etc/firejail`). 
+Upon execution Firejail first checks `~/.config/firejail/` for a profile and if it doesn't find one, it looks in `/etc/firejail`.
+If Firejail is self-compiled without `--prefix=/usr`, profiles are located under `/usr/local/etc/firejail`.
 There are four types of profiles:
  1. Full profiles (`PROGRAM_NAME.profile`)  
-    contain a whole profile  
+    contains a whole profile  
     like `etc/thunderbird.profile`.
  2. Alias profiles (`PROGRAM_NAME.profile`)  
     refer to another profile  
     ie in `etc/thunderbird-beta.profile` using `include thunderbird.profile`.
- 3. Program specific profiles (`PROGRAM_NAME.local`)  
-    add commands to an existing full profile like for allowing local features  
-    ie in a self-created file `thunderbird.local` with content `ignore nodbus`.
- 4. The global profile (`globals.local`)  
-    adds the commands to all existing full profiles  
-    by creating such profile.
+ 3. Program specific overrides (`PROGRAM_NAME.local`)  
+    adds commands to an existing full profile. See [here](https://github.com/netblue30/firejail/wiki/Creating-overrides) for more information.
+ 4. Global overrides (`globals.local`)  
+    It affects every profile but behaves like a regular override.  
+    This is useful when you want to allow access to a certain path for every firejailed application for example.  
+    See [here](https://github.com/netblue30/firejail/wiki/Creating-overrides) for more information.
 
 Therefore the easiest way to add one or more commands to a profile, is to create a `.local` file in `~/.config/firejail/` and write the new commands to it.  
 `noblacklist`/`nowhitelist` permits/forbids file/location in any later blacklist/whitelist. `blacklist`/`whitelist` permits/forbids everything not explicitly forbidden/permitted.  
