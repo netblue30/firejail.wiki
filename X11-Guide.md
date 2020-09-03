@@ -1,12 +1,13 @@
 This is a basic version that needs some polishing and fixing of the clipboard/resize issue.
 
 **Why should I use this?**  
+X11 was not [designed with security in mind](https://en.wikipedia.org/wiki/Wayland_(display_server_protocol)#Differences_between_Wayland_and_X), has a [huge code base](https://wayland.freedesktop.org/faq.html#heading_toc_j_6) and thus should be considered as to be avoided for security.
+
 On normal usage of `firejail` `netstat a | grep X11` shows abstract sockets `@/tmp/.X11-unix/X0` that hackers can use to attach 
-keylogger and screenshot programs to.  
-Using a *firejailed x11 server* or *Wayland* **prevents this**.  
+keylogger and screenshot programs to. Using a *firejailed x11 server* or *Wayland* **prevents this**.  
 **Limitations**  
 *general* Exchanging clipboard content with X server is cumbersome and may give false sense of security.  
-*xephyr* occasionally has lags, where you cant move your mouse for a while. Need to use ctrl+shift to move mouse outside of sandbox. Applications need `openbox` with configuration for proper alignment and resizing possibility.    
+*xephyr* occasionally has lags, where you cant move your mouse for a while. Use ctrl+shift to move mouse outside of sandbox. Applications need `openbox` with configuration and scripting for proper alignment and resizing.    
 *xpra* Many dependencies, 2 python environments running and on idle 3-4% CPU usage.  
 *xvfb* TODO testing  
 
@@ -31,7 +32,7 @@ xephyr-screen 950x1024
 xephyr-extra-paramts -resizeable -keybd ephyr,xkbmodel=evdev,xkblayout=de
 ```
 4. Create aliases for shell portability (functions are not portable)
-Create `.config/shells/aliases` with entries NET being one of your network adapter (output of `ls /sys/class/net`, *falkla* means *falkon* and *lan*):
+Create `.config/shells/aliases` with entries NET being one of your network adapter (output of `ip addr show` or `ls /sys/class/net`, *falkla* means *falkon* and *lan*):
 ```
 alias falkla='mkdir -p $HOME/tmpFalk ; firejail --x11=xephyr --net=NET --whitelist=$HOME/tmpFalk --whitelist=$HOME/.config/openbox/rc.xml --profile=$PREFIX/etc/firejail/falkon.profile openbox --config-profile=$HOME/.config/openbox/rc.xml --startup "falkon" ; rm -fr $HOME/tmpFalk'
 alias firela='mkdir -p $HOME/tmpsecFire ; firejail --x11=xephyr --net=NET --private=$HOME/tmpsecFire --whitelist=$HOME/.config/openbox/rc.xml --profile=$PREFIX/etc/firejail/firefox.profile openbox --config-profile=$HOME/.config/openbox/rc.xml --startup "firefox --no-remote"; rm -fr $HOME/tmpsecFire'
@@ -65,7 +66,12 @@ done
 Read the man pages for further configuration.
 
 **Advanced configuration**  
+1. Attaching to existing x11 server  
+Attach any additional program by the display number given in `firemon --x11` ie
+```
+DISPLAY=:150 PROGRAM
+```
+
 TODO: 
-1. Attaching to existing x11 server
-2. Make [xclipsync](https://github.com/apenwarr/xclipsync) usable or write cli for clipboard handling?
+2. [xclipsync](https://github.com/apenwarr/xclipsync) appears not to work or write cli for clipboard handling?
 3. Better handling of resizing
