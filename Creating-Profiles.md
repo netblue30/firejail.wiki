@@ -1,14 +1,14 @@
 * [General](#general)
 * [Profiles](#profiles)
   * [Locations and Types](#locations-and-types)
-  * [Difference of local vs global and full vs adaption profiles](#Difference-of-local-vs-global-and-full-vs-adaption-profiles)
+    * [File locations](#file-locations)
   * [Steps for contributing your own profile](#steps-for-contributing-your-own-profile)
 * [Common mistakes](#common-mistakes)
 
 ## General 
 `~/.config/firejail/` is the place for user-defined profiles.  
 
-The default configuration starts any program with a profile in a sandbox. However a user can still run without firejail (`/usr/bin/firefox`) and use the commandline (`firejail --noprofile firefox`, `firejail --profile=myprofiel firefox`). Likewise any local non-admin user may change firejail behavior by editing `~/.config/firejail`.
+The default configuration starts any program with a profile in a sandbox. However a user can still run without firejail (`/usr/bin/firefox`) and use the commandline (`firejail --noprofile firefox`, `firejail --profile=myprofile firefox`). Likewise any local non-admin user may change firejail behavior by editing `~/.config/firejail`.
 
 ## Profiles
 
@@ -25,32 +25,32 @@ The execution sequence is generally the following:
 See [Locations and Types](https://github.com/netblue30/firejail/wiki/Creating-Profiles#locations-and-types), or the profile template in [`/usr/share/doc/firejail/profile.template`](https://github.com/netblue30/firejail/blob/master/etc/templates/profile.template) and the man page for understanding the customizations.
 
 ### Locations and Types
- 
-Upon execution Firejail first checks `~/.config/firejail/` for a profile and if it doesn't find one, it looks in `/etc/firejail`.
-If Firejail is self-compiled without `--prefix=/usr`, profiles are located under `/usr/local/etc/firejail`.
-There are four types of profiles:
- 1. Full profiles (`PROGRAM_NAME.profile`)  
-    contains a whole profile  
-    like `etc/thunderbird.profile`.
- 2. Alias profiles (`PROGRAM_NAME.profile`)  
-    refer to another profile  
-    ie in `etc/thunderbird-beta.profile` using `include thunderbird.profile`.
- 3. Program specific overrides (`PROGRAM_NAME.local`)  
-    adds commands to an existing full profile. See [here](https://github.com/netblue30/firejail/wiki/Creating-overrides) for more information.
- 4. Global overrides (`globals.local`)  
-    It affects every profile but behaves like a regular override.  
-    This is useful when you want to allow access to a certain path for every firejailed application for example.  
-    See [here](https://github.com/netblue30/firejail/wiki/Creating-overrides) for more information.
 
-Therefore the easiest way to add one or more commands to a profile, is to create a `.local` file in `~/.config/firejail/` and write the new commands to it.  
-`noblacklist`/`nowhitelist` permits/forbids file/location in any later blacklist/whitelist. `blacklist`/`whitelist` permits/forbids everything not explicitly forbidden/permitted.  
-Flexible adaptions belong into scripts/shell commands like `firejail --whitelist=~/Downloads/thunderbird thunderbird` for optionally allowance of appending data.
+Every file in a firejail directory (`/etc/firejail` or `/usr/local/etc/firejail` when compiled without `--prefix=/usr`, `~/.config/firejail`) is basically a profile. They all follow the same syntax.
+However, there are still some different file types:
 
-### Difference of local vs global and full vs adaption profiles
+ * Regular profiles (`.profile`)
+    * It contains settings for a specific application, like `curl.profile`
+    * There are a few subtypes:
+      * Regular profiles, like `curl.profile`
+      * Alias profiles, like `atom-beta.profile`. They usually only contain `include` statements. `atom-beta` is very similar to `atom`, so the same sandboxing settings are used.
+      * Common profiles, like `firefox-common.profile`. Some applications have different flavors, like Firefox, and all have some sandboxing settings in common.
+  * Overrides (`.local`)
+    * This file contains overrides which can override specific parts of a regular profile, like `curl.local`. Also see [this wiki page](https://github.com/netblue30/firejail/wiki/Creating-overrides)
+    * **`globals.local`** is a special override file. It will affect every regular profile.
+  * Includes (`.inc`)
+    * Every file type can be included, see the recurring `include globals.local` and `include $application.local` parts of almost every profile but this file type usually contains useful reusable statements, like `disable-common.inc`
+    * An include will fail if the file you want to include does not exist, except when trying to include a `.local` file.
+    * There are some subtypes:
+      * Includes that start with `allow` handle allowing access to certain paths. e.g `allow-ruby.inc` will allow access to certain ruby paths, which the application may need for addons/plugins.
+      * `disable-*` includes handle blacklisting paths, like disallowing access to sensible files.
+      * `whitelist-*` includes contain statements necessary for whitelisting profiles
+      * Everything else is a special application-specific include, like `firefox-common-addons.inc`
 
-For each including of files, the local profiles in `~/.config/firejail` have precedence before global profiles in `etc`.  
-For local and global profiles full profiles `<PROGRAM>.profile` and local adaptions `<PROGRAM>.local` are loaded with according precedence.  
-For example, we can write a profile `thunderbird.profile` inside `~/.config/firejail` to be loaded instead of the profile in `etc` or we can write local adaptions inside `~/.config/firejail` for local adaptions as `thunderbird.local`.  
+#### File locations
+
+Depending on where you put a file, it might override other files.
+Files in `~/.config/firejail` have a higher priority than `/etc/firejail` (or `/usr/local/etc/firejail`), so if `/etc/firejail/curl.profile` and `~/.config/firejail/curl.profile` both exist, firejail uses `~/.config/firejail/curl.profile`. This applies to every file type mentioned above.
 
 ### Steps for contributing your own profile
 
