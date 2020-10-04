@@ -13,6 +13,7 @@
 * [How do I run VLC in a sandbox without network access?](#how-do-i-run-vlc-in-a-sandbox-without-network-access)
 * [Can you sandbox Steam games and Skype?](#can-you-sandbox-steam-games-and-skype)
 * [How do I enable plasma browser integration in firefox?](#how-do-i-enable-plasma-browser-integration-in-firefox)
+* [How do I integrate firecfg in my packagemanager](#how-do-i-integrate-firecfg-in-my-packagemanager)
 
 ## Known Problems
 * [OverlayFS features disabled for Linux kernel 4.19 and newer](#overlayfs-features-disabled-for-linux-kernel-419-and-newer)
@@ -123,6 +124,18 @@ Running `ls /etc/firejail/*.profile` will list all the security profiles distrib
 
 Create a new file `~/.config/firejail/firefox.local` and add `ignore nodbus`.
 If you have `private-bin` enabled, you must also add `private-bin plasma-browser-integration-host`.
+
+
+## How do I integrate firecfg in my packagemanager
+
+ArchLinux: https://wiki.archlinux.org/index.php/Firejail#Using_Firejail_by_default
+
+Fedora: Install `python3-dnf-plugin-post-transaction-actions` and create `/etc/dnf/plugins/post-transaction-actions.d/firecfg.action` with this content:
+```
+/usr/bin/*:any:firecfg
+/usr/sbin/*:any:firecfg
+/usr/share/applications/*:any:firecfg
+```
 
 <div style="height:20px;">&nbsp;</div>
  
