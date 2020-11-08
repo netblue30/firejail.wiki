@@ -14,6 +14,7 @@
 * [Can you sandbox Steam games and Skype?](#can-you-sandbox-steam-games-and-skype)
 * [How do I enable plasma browser integration in firefox?](#how-do-i-enable-plasma-browser-integration-in-firefox)
 * [How do I integrate firecfg in my packagemanager](#how-do-i-integrate-firecfg-in-my-packagemanager)
+* [How can I enable fcitx?](#how-can-i-enable-fcitx)
 
 ## Known Problems
 * [OverlayFS features disabled for Linux kernel 4.19 and newer](#overlayfs-features-disabled-for-linux-kernel-419-and-newer)
@@ -136,6 +137,18 @@ Fedora: Install `python3-dnf-plugin-post-transaction-actions` and create `/etc/d
 /usr/sbin/*:any:firecfg
 /usr/share/applications/*:any:firecfg
 ```
+
+## How can I enable fcitx?
+
+Depending on the dbus-policy of the profile you need to add different command to its local.
+If the dbus-policy is set to `filter`, it is enough to add `dbus-user.talk org.freedesktop.portal.Fcitx`.
+If it is set to none, you need to add
+```
+dbus-user filter
+dbus-user.talk org.freedesktop.portal.Fcitx
+ignore dbus-user none
+```
+
 
 <div style="height:20px;">&nbsp;</div>
  
