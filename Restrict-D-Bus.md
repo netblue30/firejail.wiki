@@ -21,3 +21,4 @@ Legend
 | `org.gnome.Shell.Extensions` | :boom: | | (un)install/update/enable/disable gnome-shell extensions | |
 | `org.gnome.Shell.Notifications` | :heavy_check_mark: | | Show native notifications | |
 | `org.gnome.Shell.Screenshot` | :warning: :boom: :exclamation: | | | |
+| `org.gnome.keyring.SystemPrompter` | :warning: :boom: :exclamation: | | | |
