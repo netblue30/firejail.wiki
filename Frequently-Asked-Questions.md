@@ -27,7 +27,7 @@
 * [LibreOffice on Ubuntu 18.04](#libreoffice-on-ubuntu-1804)
 * [Cannot install new software while Firejail is running](#cannot-install-new-software-while-firejail-is-running)
 * [Cannot connect to ibus-daemon in a new network namespace](#cannot-connect-to-ibus-daemon-in-a-new-network-namespace)
-* [Killing jailed process does not work](#cannot-kill-firejailed-program)
+* [Cannot kill firejailed program](#cannot-kill-firejailed-program)
 * [Firefox crashing on Netflix, AMDGPU PRO, Nvidia closed source drivers](#firefox-crashing-on-netflix-amdgpu-pro-nvidia-closed-source-drivers)
 * [I’ve noticed the title bar in Firefox shows “(as superuser)”, is this normal?](#ive-noticed-the-title-bar-in-firefox-shows-as-superuser-is-this-normal)
 * [Media issues with firejail 0.9.62 under Arch](#media-issues-with-firejail-0962-under-arch)
