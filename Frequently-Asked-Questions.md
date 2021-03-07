@@ -3,7 +3,7 @@
 ## Technology
 * [Why on earth should I use Firejail?](#why-on-earth-should-i-use-firejail)
 * [How does it compare with AppArmor?](#how-does-it-compare-with-apparmor)
-* [How does it compare with Docker, LXC, nspawn?](#how-does-it-compare-with-docker-lxc-nspawn)
+* [How does it compare with Docker, LXC, nspawn, bubblewrap ?](#how-does-it-compare-with-docker-lxc-nspawn-bubblewrap)
 * [What is the overhead of the sandbox?](#what-is-the-overhead-of-the-sandbox)
 
 ## Applications
@@ -59,14 +59,28 @@ In general to use both for a particular app, you will need to modify the pre-pac
 Keep in mind that AppArmor is mandatory when enabled while Firejail can be easily circumvented (intentionally or not).  It should be possible to use Firejail just for seccomp and network control, those can not conflict with prepackaged AppArmor. See [#2248](https://github.com/netblue30/firejail/issues/2248) for a discussion on this.
  
 
-## How does it compare with Docker, LXC, nspawn?
+## How does it compare with Docker, LXC, nspawn, bubblewrap?
 
-Docker, LXC and nspawn are container managers. A container is a separate root filesystem. The software runs in this new filesystem. Firejail is a security sandbox. It works on your existing filesystem. It is modeled after the security sandbox distributed with Google Chrome.
+Docker, LXC and nspawn are container managers. A container is a separate root filesystem. The software runs in this new filesystem. Firejail and bubblewrap are security sandboxes. Firejail works on your existing filesystem. It is modeled after the security sandbox distributed with Google Chrome.
 
 Containers and sandboxes use the same Linux kernel technology, Linux namespaces. The developer focus is different. Containers target the virtualization market, while sandboxes focus on application security.
 
 (2018-05-28) Docker and Firejail use similar features like namespaces, seccomp, capabilities. This means Firejail is unable to create its own sandbox when run inside docker. See [#1956](https://github.com/netblue30/firejail/issues/1956#issuecomment-391660354).
- 
+
+The closest alternative to Firejail is bubblewrap. The technologies and capabilities used are roughly the same (Linux namespaces, bind mounts, capabilities, seccomp filters) but the design philosophies are different: simplicity over features. Bubblewrap chooses to provide only a set of basic tools to construct the sandbox, while Firejail has dedicated support for many applications with its application profiles and tailored exceptions in Firejail itself.
+
+Comparison of Firejail features vs. bubblewrap:
+* very detailed and easy to use profiles for hundreds of applications, especially highly important browsers, messaging apps and media players
+* automatic profile generation with `firecfg`
+* more extensive network support including firewalling, protocol filtering, tunneling, DNS
+* AppArmor and SELinux support
+* D-bus filtering
+* AppImage support
+* resource limits (`rlimit-*=`)
+* X11 sandboxing
+* construct new file systems easily with `private-bin`, `private-etc`, `private-lib` etc.  
+* easy to use flags like `novideo`, `no3d`, `nodvd`, `notv`, `nogroups`, `noroot`, `nou2f`, `noexec` mount flag
+* easier seccomp filtering (compared to loading cBPF programs) with deny-listing and allow-listing, 32-bit support, `memory-deny-write-execute`
 
 ## What is the overhead of the sandbox?
 
