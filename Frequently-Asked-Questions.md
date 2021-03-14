@@ -19,6 +19,7 @@
 
 ## Usage
 * [How do I undo `firecfg`?](#how-do-i-undo-firecfg)
+* [How do I bypass firejail on a one-off basis?](#how-do-i-bypass-firejail-on-a-one-off-basis)
 
 ## Known Problems
 * [OverlayFS features disabled for Linux kernel 4.19 and newer](#overlayfs-features-disabled-for-linux-kernel-419-and-newer)
@@ -102,6 +103,12 @@ The idea so far was to target specific applications, such as Firefox and Chromiu
 ## How do I undo firecfg?
 
 Run `sudo firecfg --clean`.
+
+## How do I bypass firejail on a one-off basis?
+
+`firecfg` works by simply creating symlinks in '/usr/local/bin' to the `/usr/bin/firejail` binary, which will then search for the app's binary (usually in `/usr/bin`). Because `/usr/local/bin/` comes before `/usr/bin` in `$PATH`, running `<app>` (e.g. `vlc`) will run `firejail`, so the app will start jailed by default. If you want to start it without a jail, run `/usr/bin/vlc`.
+
+For programs you never want jailed, delete the program link from `/usr/local/bin` (`sudo rm /usr/local/bin/vlc`).
 
 
 <div style="height:20px;">&nbsp;</div>
