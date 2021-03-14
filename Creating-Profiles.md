@@ -56,14 +56,16 @@ Files in `~/.config/firejail` have a higher priority than `/etc/firejail` (or `/
 
 System-wide profiles for pull requests are supposed to be created in the [`etc/profile-*` directory](https://github.com/netblue30/firejail/tree/master/etc) and are based on a template in [`/usr/share/doc/firejail/profile.template`](https://github.com/netblue30/firejail/blob/master/etc/templates/profile.template).
 
-The process is fairly straightforward, given the template:
+The process is fairly straightforward:
 
-1.  Copy `etc/templates/profile.template` to `~/PROGRAM.profile`
-2.  Open `~/PROGRAM.profile` in a text editor and follow the instructions in the file.
+1. Copy `etc/templates/profile.template` to `~/PROGRAM.profile`
+2. Open `~/PROGRAM.profile` in a text editor and follow the instructions in the file.
     To run, use `firejail --profile=PROGRAM.profile PROGRAM`.
 If your program acts like a similar program (e.g. an Electron app is similar to Discord and `teams-for-linux`), you can look at their profiles.  
 The debugger options `--debug`, `--debug-{blacklists, caps, errnos, private-lib, protocols, syscalls, whitelists}`, `--trace`, `--build` and `--audit` may be of use.
-3.  Create a pull request.
+3. If the program has its own configuration files/directories, add them to [`etc/inc/disable-programs.inc`](https://github.com/netblue30/firejail/blob/master/etc/inc/disable-programs.inc)
+4. Add the program to [`src/firecfg/firecfg.config`](https://github.com/tredondo/firejail/blob/master/src/firecfg/firecfg.config)
+5. Submit a pull request.
 
 ## Common mistakes
  
