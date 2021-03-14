@@ -17,6 +17,9 @@
 * [How do I integrate firecfg into my package manager?](#how-do-i-integrate-firecfg-in-my-packagemanager)
 * [How can I enable fcitx?](#how-can-i-enable-fcitx)
 
+## Usage
+* [How do I undo `firecfg`?[(#how-do-i-undo-firecfg)
+
 ## Known Problems
 * [OverlayFS features disabled for Linux kernel 4.19 and newer](#overlayfs-features-disabled-for-linux-kernel-419-and-newer)
 * [A program isn't firejailed](#a-program-isnt-firejailed)
@@ -90,6 +93,15 @@ The sandbox itself is a very small process. The setup is fast, typically several
 ## Can I sandbox a full OS?
 
 The idea so far was to target specific applications, such as Firefox and Chromium, or closed source apps like Steam and Skype. We are moving in the direction of sandboxing a full OS, but it will take some time to get there.
+
+
+<div style="height:20px;">&nbsp;</div>
+
+# Usage
+
+## How do I under firecfg?
+
+Run `sudo firecfg --clean`.
 
 
 <div style="height:20px;">&nbsp;</div>
