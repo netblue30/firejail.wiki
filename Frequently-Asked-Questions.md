@@ -18,7 +18,7 @@
 * [How can I enable fcitx?](#how-can-i-enable-fcitx)
 
 ## Usage
-* [How do I undo `firecfg`?[(#how-do-i-undo-firecfg)
+* [How do I undo `firecfg`?](#how-do-i-undo-firecfg)
 
 ## Known Problems
 * [OverlayFS features disabled for Linux kernel 4.19 and newer](#overlayfs-features-disabled-for-linux-kernel-419-and-newer)
@@ -99,7 +99,7 @@ The idea so far was to target specific applications, such as Firefox and Chromiu
 
 # Usage
 
-## How do I under firecfg?
+## How do I undo firecfg?
 
 Run `sudo firecfg --clean`.
 
