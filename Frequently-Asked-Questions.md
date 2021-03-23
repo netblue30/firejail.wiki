@@ -72,11 +72,12 @@ Containers and sandboxes use the same Linux kernel technology, Linux namespaces.
 
 (2018-05-28) Docker and Firejail use similar features like namespaces, seccomp, capabilities. This means Firejail is unable to create its own sandbox when run inside docker. See [#1956](https://github.com/netblue30/firejail/issues/1956#issuecomment-391660354).
 
-The closest alternative to Firejail is bubblewrap. The technologies and capabilities used are roughly the same (Linux namespaces, bind mounts, capabilities, seccomp filters) but the design philosophies are different: simplicity over features. Bubblewrap chooses to provide only a set of basic tools to construct the sandbox, while Firejail has dedicated support for many applications with its application profiles and tailored exceptions in Firejail itself.
+The closest alternative to Firejail is bubblewrap. The technologies and capabilities used are roughly the same (Linux namespaces, bind mounts, capabilities, seccomp filters) but the design philosophies are different: simplicity over features. Bubblewrap chooses to provide only a set of basic tools to construct the sandbox, while Firejail has dedicated support for many applications with its application profiles and tailored exceptions in Firejail itself. One example is that bubblewrap always enforces `NO_NEW_PRIVS` `prctl(2)`. This ensures that child processes cannot acquire new privileges using `execve(2)` and in particular, this means that calling a set-uid binary (or one with file capabilities) does not result in an increase of privileges. With Firejail this can be chosen, so it's actually possible to weaken security when set-uid functionality is preferred, though this also means that set-uid programs can be sandboxed.
 
 Comparison of Firejail features vs. bubblewrap:
 * very detailed and easy to use profiles for hundreds of applications, especially highly important browsers, messaging apps and media players
-* automatic profile generation with `firecfg`
+* automatic profile generation with `firejail --build`
+* automatic desktop integration with `firecfg`
 * more extensive network support including firewalling, protocol filtering, tunneling, DNS
 * AppArmor and SELinux support
 * D-bus filtering
@@ -85,7 +86,7 @@ Comparison of Firejail features vs. bubblewrap:
 * X11 sandboxing
 * construct new file systems easily with `private-bin`, `private-etc`, `private-lib` etc.  
 * easy to use flags like `novideo`, `no3d`, `nodvd`, `notv`, `nogroups`, `noroot`, `nou2f`, `noexec` mount flag
-* easier seccomp filtering (compared to loading cBPF programs) with deny-listing and allow-listing, 32-bit support, `memory-deny-write-execute`
+* easier seccomp filtering (compared to loading cBPF programs) with deny-listing and allow-listing, 32-bit support, `memory-deny-write-execute`, `protocol`
 
 ## What is the overhead of the sandbox?
 
