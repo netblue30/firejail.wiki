@@ -171,6 +171,8 @@ If you have `private-bin` enabled, you must also add `private-bin plasma-browser
 
 Arch Linux: https://wiki.archlinux.org/index.php/Firejail#Using_Firejail_by_default
 
+Debian: https://github.com/netblue30/firejail/issues/2226#issuecomment-434249669
+
 Fedora: Install `python3-dnf-plugin-post-transaction-actions` and create `/etc/dnf/plugins/post-transaction-actions.d/firecfg.action` with this content:
 ```
 /usr/bin/*:any:firecfg
