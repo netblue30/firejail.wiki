@@ -46,6 +46,7 @@ If you want to explicitly exclude some applications from being sandboxed by Fire
 sudo rm /usr/local/bin/VirtualBox
 ```
 
+If you ever want to uninstall firejail, run `sudo make uninstall` in your local copy of the repository.
 
 ## Pros
 
