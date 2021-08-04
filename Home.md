@@ -8,6 +8,7 @@ This is a space to document frequently asked questions, tips and tricks, and any
 - [Creating overrides](../Creating-overrides) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4442)
 - [Creating Profiles](../Creating-Profiles) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4444)
 - [Debugging Firejail](../Debugging-Firejail) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4445)
+- [Firejail Universe](../Firejail-Universe) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4453)
 - [Frequently Asked Questions](../Frequently-Asked-Questions) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4446)
 - [Restrict DBus](../Restrict-DBus) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4447)
 - [Sandboxing Binary Software](../Sandboxing-Binary-Software) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4449)
