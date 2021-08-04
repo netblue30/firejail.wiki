@@ -4,16 +4,16 @@ This is a space to document frequently asked questions, tips and tricks, and any
 
 # Table of Contents
 
-- [Home](../Home) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4441)
-- [Creating overrides](../Creating-overrides) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4442)
-- [Creating Profiles](../Creating-Profiles) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4444)
-- [Debugging Firejail](../Debugging-Firejail) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4445)
-- [Firejail Universe](../Firejail-Universe) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4453)
-- [Frequently Asked Questions](../Frequently-Asked-Questions) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4446)
-- [Restrict DBus](../Restrict-DBus) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4447)
-- [Sandboxing Binary Software](../Sandboxing-Binary-Software) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4449)
-- [Using firejail from git](../Using-firejail-from-git) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4450)
-- [X11 Guide](../X11-Guide) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4451)
+- [Home](./Home) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4441)
+- [Creating overrides](./Creating-overrides) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4442)
+- [Creating Profiles](./Creating-Profiles) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4444)
+- [Debugging Firejail](./Debugging-Firejail) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4445)
+- [Firejail Universe](./Firejail-Universe) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4453)
+- [Frequently Asked Questions](./Frequently-Asked-Questions) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4446)
+- [Restrict DBus](./Restrict-DBus) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4447)
+- [Sandboxing Binary Software](./Sandboxing-Binary-Software) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4449)
+- [Using firejail from git](./Using-firejail-from-git) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4450)
+- [X11 Guide](./X11-Guide) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4451)
 
 # Editing this wiki
 
