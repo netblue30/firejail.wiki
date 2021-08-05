@@ -14,6 +14,7 @@ An (incomplete) list of projects that use or complement firejail.
  * FirejailProfileFormatter ([repo](https://github.com/SkewedZeppelin/FirejailProfileFormatter)) —
  * FirejailProfileGenerator ([repo](https://github.com/SkewedZeppelin/FirejailProfileGenerator)) — An old and useless XML to Firejail profile monstrosity
  * firetools ([repo](https://github.com/netblue30/firetools)) — Firejail GUI
+ * firetor ([repo](https://gitlab.com/nickname/firetor)) – Stupid script to torify firejail's sandboxes
  * firetunnel ([repo](https://github.com/netblue30/firetunnel)) — Tunneling program for Firejail sandboxes
  * firewarden ([repo](https://github.com/pigmonkey/firewarden)) — Open a file via the specified application within a private Firejail sandbox
  * fjp ([website](https://rusty-snake.github.io/fjp)|[repo](https://github.com/rusty-snake/fjp)) —  A handy command line program to work fast and straightforward with firejail profiles
