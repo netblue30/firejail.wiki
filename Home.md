@@ -5,6 +5,7 @@ This is a space to document frequently asked questions, tips and tricks, and any
 # Table of Contents
 
 - [Home](./Home) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4441)
+- [Comparison of firejail and systemd's hardening options](./Comparison-of-firejail-and-systemd's-hardening-options) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4466)
 - [Creating overrides](./Creating-overrides) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4442)
 - [Creating Profiles](./Creating-Profiles) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4444)
 - [Debugging Firejail](./Debugging-Firejail) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4445)
