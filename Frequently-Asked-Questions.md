@@ -195,7 +195,7 @@ ignore dbus-user none
 ## Why is there no sound in ALSA applications?
 
 Many profiles now have `nogroups` option which drops supplementary groups.
-On systems that use ALSA, one of supplementary groups is audio group which is necessary for ALSA applications.
+On systems that play audio through ALSA, one of supplementary groups is audio group which is necessary for ALSA applications.
 Thus, you should insert
 
 ```
