@@ -12,8 +12,6 @@ In order to access devices in `/dev` on non-systemd systems your user account mu
 like `audio` for example. By default firejail removes all supplementary groups for the most programs. This breaks
 functions that need devices access like webcams or raw ALSA on such systems.
 
-**FIX**
-
 Add
 
 ```
