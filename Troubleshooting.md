@@ -1,13 +1,24 @@
-* [Why do ALSA applications play no sound?](#why-do-alsa-applications-play-no-sound)
+## General troubleshooting steps
 
-### Why do ALSA applications play no sound?
+_To be written._
 
-Many profiles now have `nogroups` option which drops supplementary groups.
-On systems that play audio through ALSA, one of supplementary groups is audio group which is necessary for ALSA applications.
-Thus, you should insert
+## Common problems
+
+* [Device access on non-systemd systems](#why-do-alsa-applications-play-no-sound)
+
+### Device access on non-systemd systems
+
+In order to access devices in `/dev` on non-systemd systems your user account must be in a supplementary group
+like `audio` for example. By default firejail removes all supplementary groups for the most programs. This breaks
+functions that need devices access like webcams or raw ALSA on such systems.
+
+**FIX**
+
+Add
 
 ```
 ignore nogroups
+ignore noroot
 ```
 
-in `~/.config/firejail/globals.local`
+to your `globals.local`. If you only need `tty`, `audio` and `video` group, you can omit the `ignore noroot`.
