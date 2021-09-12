@@ -13,6 +13,7 @@ This is a space to document frequently asked questions, tips and tricks, and any
 - [Frequently Asked Questions](./Frequently-Asked-Questions) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4446)
 - [Restrict DBus](./Restrict-DBus) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4447)
 - [Sandboxing Binary Software](./Sandboxing-Binary-Software) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4449)
+- [Troubleshooting](./Troubleshooting) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4536)
 - [Using firejail from git](./Using-firejail-from-git) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4450)
 - [X11 Guide](./X11-Guide) &mdash; [discussion](https://github.com/netblue30/firejail/discussions/4451)
 
