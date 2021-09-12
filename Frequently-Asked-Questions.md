@@ -16,7 +16,6 @@
 * [How do I enable plasma browser integration in firefox?](#how-do-i-enable-plasma-browser-integration-in-firefox)
 * [How do I integrate firecfg into my package manager?](#how-do-i-integrate-firecfg-in-my-packagemanager)
 * [How can I enable fcitx?](#how-can-i-enable-fcitx)
-* [Why is there no sound in ALSA applications?](#why-is-there-no-sound-in-alsa-applications)
 
 ## Usage
 * [How do I undo `firecfg`?](#how-do-i-undo-firecfg)
@@ -191,18 +190,6 @@ dbus-user filter
 dbus-user.talk org.freedesktop.portal.Fcitx
 ignore dbus-user none
 ```
-
-## Why is there no sound in ALSA applications?
-
-Many profiles now have `nogroups` option which drops supplementary groups.
-On systems that play audio through ALSA, one of supplementary groups is audio group which is necessary for ALSA applications.
-Thus, you should insert
-
-```
-ignore nogroups
-```
-
-in `~/.config/firejail/globals.local`
 
 <div style="height:20px;">&nbsp;</div>
  
