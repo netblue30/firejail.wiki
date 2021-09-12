@@ -1,6 +1,6 @@
-* [Why is there no sound in ALSA applications?](#why-is-there-no-sound-in-alsa-applications)
+* [Why do ALSA applications play no sound?](#why-do-alsa-applications-play-no-sound)
 
-### Why is there no sound in ALSA applications?
+### Why do ALSA applications play no sound?
 
 Many profiles now have `nogroups` option which drops supplementary groups.
 On systems that play audio through ALSA, one of supplementary groups is audio group which is necessary for ALSA applications.
