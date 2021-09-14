@@ -72,6 +72,5 @@ Attach any additional program by the display number given in `firemon --x11` ie
 DISPLAY=:150 PROGRAM
 ```
 
-TODO: 
-2. [xclipsync](https://github.com/apenwarr/xclipsync) appears not to work or write cli for clipboard handling?
-3. Better handling of resizing
+2. TODO: [xclipsync](https://github.com/apenwarr/xclipsync) appears not to work or write cli for clipboard handling?
+3. TODO: Better handling of resizing
