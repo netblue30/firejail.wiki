@@ -7,7 +7,7 @@ On normal usage of `firejail` `netstat a | grep X11` shows abstract sockets `@/t
 keylogger and screenshot programs to. Using a *firejailed x11 server* or *Wayland* **prevents this**.  
 **Limitations**  
 *general* Exchanging clipboard content with X server is cumbersome and may give false sense of security.  
-*xephyr* occasionally has lags, where you cant move your mouse for a while. Use ctrl+shift to move mouse outside of sandbox. Applications need `openbox` with configuration and scripting for proper alignment and resizing.    
+*xephyr* There are no known performance issues apart from the issue that mouse cursor occasionally stutters. Use ctrl+shift to move mouse outside of sandbox. Applications need `openbox` with configuration and scripting for proper alignment and resizing.    
 *xpra* Many dependencies, 2 python environments running and on idle 3-4% CPU usage.  
 *xvfb* TODO testing  
 
