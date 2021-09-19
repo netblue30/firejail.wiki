@@ -22,6 +22,7 @@ An (incomplete) list of projects that use or complement firejail.
  * JailableApps ([repo](https://github.com/Liorst4/JailableApps)) — Quick and dirty script I wrote to check which apps I can jail using firejail
  * jailrun ([repo](https://vcs.rowanthorpe.com/rowan/jailrun)) — Run a firejailed graphical application, inside an optional firejailed desktop environment (window manager, panel, systray) inside a firejailed per-environment Xephyr Xserver instance.
  * nojail ([repo](https://github.com/kugland/nojail)) — Script to execute binaries outside firejail
+ * orjail ([repo](https://github.com/orjail/orjail)) — a more secure way to force programs to exclusively use tor network
  * raudit ([repo](https://github.com/rusty-snake/raudit)) — A configurable audit program for firejail-sandboxes with metrics
  * torjail ([repo](https://github.com/equk/torjail)) — download, verify & run torbrowser in a sandbox
  * xdg-open.c ([gist](https://gist.github.com/rusty-snake/5104dc53ce3e52eef86cc34d359aa10e)) — A xdg-open drop-in wrapper to make xdg-open work nicely with firejail
