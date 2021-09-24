@@ -31,7 +31,7 @@ An (incomplete) list of projects that use or complement firejail.
 
  * firejail-profiles ([repo](https://github.com/chiraag-nataraj/firejail-profiles)) — Tight Firejail profiles
  * firejail-profiles ([repo](https://github.com/laomaiweng/firejail-profiles)) — My firejail profiles
- * kyst ([repo](https://gitlab.com/rusty-snake/kyst)) — Keep Your Sandbox Tight! – Actually just a collection of my own tight sandbox configurations.
+ * kyst ([repo](https://github.com/rusty-snake/kyst)) — Keep Your Sandbox Tight! – Actually just a collection of my own tight sandbox configurations.
  * noprofile.profile ([gist](https://gist.github.com/rusty-snake/bb234cb3e50e1e4e7429f29a7931cc72)) — A firejail profile which is weaker than --noprofile. Only for debugging purpose
  * Xe1phix-Firejail ([repo](https://gitlab.com/xe1phix/Xe1phix-Firejail)) – My custom firejail configurations, profiles, menus, syntax, etc.
 
