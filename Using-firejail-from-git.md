@@ -71,13 +71,13 @@ The [AUR firejail-git](https://aur.archlinux.org/packages/firejail-git/) package
 
 You will always need to install _git_ and _gcc_ compiler.
 
-For **AppArmor** support, installing _libapparmor-dev_ and _pkg-config_ are required:
+For **AppArmor** support (default in Ubuntu since v7), installing _libapparmor-dev_ and _pkg-config_ are required:
 
 ```bash
 $ sudo apt-get install git build-essential libapparmor-dev pkg-config
 ```
 
-For **SELinux** support, installing _libselinux1-dev_ and _pkg-config_ are required:
+For **SELinux** support ([uncommon](https://github.com/netblue30/firejail/discussions/4057)), installing _libselinux1-dev_ and _pkg-config_ are required:
 
 ```bash
 $ sudo apt-get install git build-essential libselinux1-dev pkg-config
