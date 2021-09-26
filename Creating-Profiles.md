@@ -43,7 +43,7 @@ However, there are still some different file types:
     * An include will fail if the file you want to include does not exist, except when trying to include a `.local` file.
     * There are some subtypes:
       * Includes that start with `allow` handle allowing access to certain paths. e.g `allow-ruby.inc` will allow access to certain ruby paths, which the application may need for addons/plugins.
-      * `disable-*` includes handle blacklisting paths, like disallowing access to sensible files.
+      * `disable-*` includes handle blacklisting paths, like disallowing access to sensitive files.
       * `whitelist-*` includes contain statements necessary for whitelisting profiles
       * Everything else is a special application-specific include, like `firefox-common-addons.inc`
 
