@@ -19,4 +19,4 @@ ignore nogroups
 ignore noroot
 ```
 
-to your `globals.local`. If you only need `tty`, `audio` and `video` group, you can omit the `ignore noroot`.
+to your `globals.local`. If you only need the `tty` and `games` group, you can omit `ignore noroot`.
