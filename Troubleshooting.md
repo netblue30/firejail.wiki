@@ -4,6 +4,13 @@ _To be written._
 
 ## Common problems
 
+_To be written._
+
+## Common problems (historical)
+
+These problems have already been fixed.
+If you still encounter them on the latest firejail version, please [report it as a bug](https://github.com/netblue30/firejail/issues/new/choose).
+
 * [Device access on non-systemd systems](#device-access-on-non-systemd-systems)
 
 ### Device access on non-systemd systems
