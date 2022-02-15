@@ -112,6 +112,11 @@ Run `sudo firecfg --clean`.
 For programs you never want jailed, delete the program link from `/usr/local/bin` (`sudo rm /usr/local/bin/vlc`).
 
 
+See also:
+- https://github.com/netblue30/firejail/issues/2097
+- https://github.com/netblue30/firejail/issues/3665#issuecomment-707689049
+
+
 <div style="height:20px;">&nbsp;</div>
 
 # Applications
