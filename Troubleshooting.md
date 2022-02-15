@@ -4,7 +4,7 @@ _To be written._
 
 ## Common problems
 
-* [Device access on non-systemd systems](#why-do-alsa-applications-play-no-sound)
+* [Device access on non-systemd systems](#device-access-on-non-systemd-systems)
 
 ### Device access on non-systemd systems
 
