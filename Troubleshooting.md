@@ -33,6 +33,8 @@ to your `globals.local`. If you only need the `tty` and `games` group, you can o
 
 ### 3D acceleration with nVidia-Hardware
 
+**Note**: This should be fixed as of firejail 0.9.68 (see [RELNOTES][RELNOTES-groups], [#4725][4725] and [#4732][4732]).
+
 Users with NVIDIA hardware may need to add `ignore nogroups` to `globals.local`, see [#3144](https://github.com/netblue30/firejail/issues/3144).
 
 [RELNOTES-groups]: https://github.com/netblue30/firejail/blob/0.9.68/RELNOTES#L24-L27

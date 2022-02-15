@@ -267,7 +267,8 @@ Check namespace support like for killall (command option `--ns`) and adapt the c
  
 ## Firefox crashing on Netflix, AMDGPU PRO, Nvidia closed source drivers
 
-You should first set `browser-allow-drm` to `yes` in `/etc/firejail/firejail.config` or add `ignore noexec ${HOME}` to your `firefox.local`. If you are using NVIDIA proprietary drivers, you must also set `ignore noroot` in your `firefox.local`.
+You should first set `browser-allow-drm` to `yes` in `/etc/firejail/firejail.config` or add `ignore noexec ${HOME}` to your `firefox.local`.
+If you are using a firejail version older than 0.9.68 and NVIDIA proprietary drivers, you must also set `ignore noroot` in your `firefox.local`.
 
 If this didn't work, try the old solution.
 
