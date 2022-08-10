@@ -124,7 +124,7 @@ D-Bus filtering is not implemented for systemd and blocking the system-bus socke
 | fixme | `RestrictRealtime=yes` |
 | Not Implemented | `CoredumpFilter=` |
 | Not Implemented | `KeyringMode=` |
-| Not Implemented | `OOMScoreAdjust=` |
+| `oom` | `OOMScoreAdjust=` |
 | Not Implemented | `UMask=0077` |
 
 ## User/Group
