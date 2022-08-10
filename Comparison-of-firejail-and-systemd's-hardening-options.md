@@ -152,4 +152,4 @@ D-Bus filtering is not implemented for systemd and blocking the system-bus socke
 | `ipc-namespace` | `PrivateIPC=yes` |
 | `join` | `JoinsNamespaceOf=` |
 | `machine-id` | Not Implemented<br>Maybe you can use `ExecStartPre=!/bin/sh -c "dbus-uuidgen > /etc/machine-id"`, however until now nobody had tested this. |
-| Not Implemented | `RestrictNamespaces=` |
+| `restrict-namespaces` | `RestrictNamespaces=` |
