@@ -16,6 +16,7 @@
 * [How do I enable plasma browser integration in firefox?](#how-do-i-enable-plasma-browser-integration-in-firefox)
 * [How do I integrate firecfg into my package manager?](#how-do-i-integrate-firecfg-in-my-packagemanager)
 * [How can I enable fcitx?](#how-can-i-enable-fcitx)
+* [How do I sandbox applications started via systemd D-Bus services?](#how-do-i-sandbox-systemd-started-applications)
 
 ## Usage
 * [How do I undo `firecfg`?](#how-do-i-undo-firecfg)
@@ -195,6 +196,31 @@ dbus-user filter
 dbus-user.talk org.freedesktop.portal.Fcitx
 ignore dbus-user none
 ```
+
+## How do I sandbox applications started via systemd D-Bus services?
+
+When applications get started via systemd, the relevant systemd units typically refer to the executable with a full path, effectively bypassing any firejail restrictions. To force-sandbox such applications local overrides need to be created in `~/.local/share/dbus-1/services`. Refering to the firejailed path in the Exec stanza enforces sandboxing.
+
+Example
+
+Original unit (non-sandboxed):
+```
+$ cat /usr/share/dbus-1/services/com.nextcloudgmbh.Nextcloud.service
+[D-BUS Service]
+Name=com.nextcloudgmbh.Nextcloud
+Exec=/usr/bin/nextcloud --background
+```
+
+Override unit (sandboxed):
+```
+$ cat  ~/.local/share/dbus-1/services/com.nextcloudgmbh.Nextcloud.service
+[D-BUS Service]
+Name=com.nextcloudgmbh.Nextcloud
+Exec=/usr/local/bin/nextcloud --background
+```
+
+Currently the firecfg command doesn't do this automatically. For an alternative implementation that supports this feature, see [firecfg.py](https://github.com/rusty-snake/firecfg.py).
+
 
 <div style="height:20px;">&nbsp;</div>
  
