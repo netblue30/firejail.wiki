@@ -114,6 +114,7 @@ For programs you never want jailed, create a file under `/etc/firejail/firecfg.d
 See also:
 - https://github.com/netblue30/firejail/issues/2097
 - https://github.com/netblue30/firejail/issues/3665#issuecomment-707689049
+- https://github.com/netblue30/firejail/pull/5876
 
 
 <div style="height:20px;">&nbsp;</div>
