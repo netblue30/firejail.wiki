@@ -16,7 +16,7 @@
 * [How do I enable plasma browser integration in firefox?](#how-do-i-enable-plasma-browser-integration-in-firefox)
 * [How do I integrate firecfg into my package manager?](#how-do-i-integrate-firecfg-in-my-packagemanager)
 * [How can I enable fcitx?](#how-can-i-enable-fcitx)
-* [How do I sandbox applications started via systemd D-Bus services?](#how-do-i-sandbox-applications-started-via-systemd-d-bus-services)
+* [How do I sandbox applications started via systemd or D-Bus services?](#how-do-i-sandbox-applications-started-via-systemd-or-d-bus-services)
 
 ## Usage
 * [How do I undo `firecfg`?](#how-do-i-undo-firecfg)
@@ -197,29 +197,19 @@ dbus-user.talk org.freedesktop.portal.Fcitx
 ignore dbus-user none
 ```
 
-## How do I sandbox applications started via systemd D-Bus services?
+## How do I sandbox applications started via systemd or D-Bus services?
 
-When applications get started via systemd, the relevant systemd units typically refer to the executable with a full path, effectively bypassing any firejail restrictions. To force-sandbox such applications local overrides need to be created in `~/.local/share/dbus-1/services`. Refering to the firejailed path in the Exec stanza enforces sandboxing.
+Although systemd depends on D-Bus and makes heavy usage of it, both have distinct configurations.
 
-Example
+D-Bus
 
-Original unit (non-sandboxed):
-```
-$ cat /usr/share/dbus-1/services/com.nextcloudgmbh.Nextcloud.service
-[D-BUS Service]
-Name=com.nextcloudgmbh.Nextcloud
-Exec=/usr/bin/nextcloud --background
-```
+`/usr/share/dbus-1/services/*.service` and `~/.local/share/dbus-1/services/*.service` are used by D-Bus (dbus-daemon or dbus-broker, whichever implementation is installed by your distribution). To "fix" them, you copy from the system directory to the user directory, adjust the Exec line and restart your dbus-daemon/dbus-broker (e.g. systemctl --user restart dbus.service, the dbus.service alias should work for both implementations). This can all be done in the absence of systemd like on runit systems.
 
-Override unit (sandboxed):
-```
-$ cat  ~/.local/share/dbus-1/services/com.nextcloudgmbh.Nextcloud.service
-[D-BUS Service]
-Name=com.nextcloudgmbh.Nextcloud
-Exec=/usr/local/bin/nextcloud --background
-```
+systemd --user
 
-Currently the firecfg command doesn't do this automatically. For an alternative implementation that supports this feature, see [firecfg.py](https://github.com/rusty-snake/firecfg.py).
+`/usr/lib/systemd/user/*.service` and `~/.config/systemd/user/*.service` are used by systemd --user. To "fix" them, you copy from the system directory to the user directory, adjust the Exec line and systemctl --user daemon-reload. The path in /usr/share/dbus-1/services/foo.service does not matter unless it is a Type=DBus service.
+
+Currently the firecfg command doesn't do any of this automatically. For an alternative implementation that supports these features, see [firecfg.py](https://github.com/rusty-snake/firecfg.py).
 
 
 <div style="height:20px;">&nbsp;</div>
