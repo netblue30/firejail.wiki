@@ -16,7 +16,7 @@
 * [How do I enable plasma browser integration in firefox?](#how-do-i-enable-plasma-browser-integration-in-firefox)
 * [How do I integrate firecfg into my package manager?](#how-do-i-integrate-firecfg-in-my-packagemanager)
 * [How can I enable fcitx?](#how-can-i-enable-fcitx)
-* [How do I sandbox applications started via systemd D-Bus services?](#how-do-i-sandbox-systemd-started-applications)
+* [How do I sandbox applications started via systemd D-Bus services?](#how-do-i-sandbox-applications-started-via-systemd-d-bus-services)
 
 ## Usage
 * [How do I undo `firecfg`?](#how-do-i-undo-firecfg)
