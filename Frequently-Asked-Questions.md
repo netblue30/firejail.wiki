@@ -199,7 +199,7 @@ ignore dbus-user none
 
 ## How do I sandbox applications started via systemd or D-Bus services?
 
-Although systemd depends on D-Bus and makes heavy usage of it, both have distinct configurations.
+By default distributions ship service files to start applications with a full path. This effectively runs those applications `non-sandboxed`. If you use Firejail it's assumed you'd prefer to run applications sandboxed. Firecfg does its best to help achieve that by creating symlinks that have path-priority, changing .desktop files to point at those, etcetera. But it doesn't support changing these service files. If you want to "fix" this, you'll need to create overrides that `force` apps to run `firejailed`. How to proceed depends on the specifics, we'll show you here. Although systemd depends on D-Bus and makes heavy usage of it, both have distinct configurations.
 
 D-Bus
 
