@@ -6,7 +6,7 @@ X11 was not [designed with security in mind](https://en.wikipedia.org/wiki/Wayla
 
 **Abstract unix sockets**  
 
-```sh
+```console
 Warning: An abstract unix socket for session D-BUS might still be available. Use --net or remove unix from --protocol set.
 ```
 This is a very commonly seen warning.
