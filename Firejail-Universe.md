@@ -41,5 +41,5 @@ An (incomplete) list of projects that use or complement firejail.
 
 ----
 
-**Disclaimer:** We do not recommend any of the projects, it is just a listing to easier find firejail related projects.
+**Disclaimer:** We do not recommend any of the projects, it is just a listing to expose firejail related projects more easily.
 
