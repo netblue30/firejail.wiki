@@ -39,7 +39,6 @@ An (incomplete) list of projects that use or complement firejail.
  * firejailed-tor-browser ([repo](https://github.com/rusty-snake/firejailed-tor-browser)) — HOWTO: Firejailed Tor Browser
  * zoom-firejail ([repo](https://github.com/t-wissmann/zoom-firejail)) — My zoom setup in firejail that requires no global zoom installation
 
-----
+---
 
 **Disclaimer:** We do not recommend any of the projects, it is just a listing to expose firejail related projects more easily.
-

@@ -21,6 +21,7 @@ sudo make install-strip
 See `./configure --help` for additional flags like `--enable-apparmor` or `--enable-selinux`.
 
 Note that `git clone` gets you a local copy of an existing remote repository. In order to _update_ that local copy with new commits from the repository you can use `git pull`:
+
 ```
 cd firejail
 git pull
@@ -41,7 +42,9 @@ sudo usermod -a -G firejail $USER
 
 sudo firecfg
 ```
+
 If you want to explicitly exclude some applications from being sandboxed by Firejail you can add something like:
+
 ```
 sudo rm /usr/local/bin/VirtualBox
 ```
@@ -113,6 +116,7 @@ Fedora uses rpm packages to install software, it also uses SELinux by default.
 That's why we want to build an rpm and enable SELinux-labeling support in firejail.
 
 - First you need to install some packages to build the rpm and clone the firejail git-repo:
+
 ```bash
 $ sudo install rpmbuild libselinux-devel
 $ git clone "https://github.com/netblue30/firejail.git" firejail
@@ -140,19 +144,15 @@ Firejail is a SUID sandbox program that reduces the risk of security
 breaches by restricting the running environment of untrusted applications
 using Linux namespaces. It includes a sandbox profile for Mozilla Firefox.
 
-
 %prep
 %autosetup -c
-
 
 %build
 %configure --enable-selinux
 %make_build
 
-
 %install
 make install-strip DESTDIR=%{buildroot}
-
 
 %files
 %config(noreplace) %{_sysconfdir}/firejail/firejail.config
@@ -199,6 +199,7 @@ SRPMDIR=$(rpm --define "_topdir $TOPDIR" --eval %_srcrpmdir)
 
 mkdir -p "$BUILDDIR" "$RPMDIR" "$SOURCEDIR" "$SPECDIR" "$SRPMDIR"
 ```
+
 This creates a directory named `firejail-build.XXXXXX` (where the `X`s are random) under `$TMPDIR` or `/tmp` as fallback. The sub-directories will be created in accordance with the corresponding rpm macros.
 
 - You can now create the spec file in `$SPECDIR` and produce a tar.gz archive containing the source-code.
@@ -214,6 +215,7 @@ $ rpmbuild --nodebuginfo --quiet --define "_topdir $TOPDIR" -bb "$SPECDIR"/firej
 ```
 
 - Install the firejail rpm package:
+
 ```
 $ sudo dnf install "$RPMDIR"/x86_64/firejail-*.rpm
 ```
@@ -274,19 +276,15 @@ Firejail is a SUID sandbox program that reduces the risk of security
 breaches by restricting the running environment of untrusted applications
 using Linux namespaces. It includes a sandbox profile for Mozilla Firefox.
 
-
 %prep
 %autosetup -c
-
 
 %build
 %configure --enable-selinux
 %make_build
 
-
 %install
 make install-strip DESTDIR=%{buildroot}
-
 
 %files
 %config(noreplace) %{_sysconfdir}/firejail/firejail.config

@@ -6,6 +6,7 @@
 * [Common mistakes](#common-mistakes)
 
 ## General 
+
 `~/.config/firejail/` is the place for user-defined profiles.  
 
 The default configuration starts any program with a profile in a sandbox. However a user can still run applications without firejail (`/usr/bin/firefox`) and use parameters to specify profiles (`firejail --noprofile firefox` or `firejail --profile=myprofile firefox`). Any local non-admin user can also load their own profiles by placing them in `~/.config/firejail`.
@@ -15,6 +16,7 @@ The default configuration starts any program with a profile in a sandbox. Howeve
 Profiles are configurations defined as how Firejail will treat the application being run under it. This defines options such as what directories it has access to, what base system functionality it has access to, and so on.
 
 The execution sequence is generally the following:
+
  1. Command line parameter execution as customizations
  2. Recursive running the profiles
     1. Redirection due to alias profile (loading full profile)
@@ -68,12 +70,13 @@ The debugger options `--debug`, `--debug-{blacklists, caps, errnos, private-lib,
 5. Submit a pull request.
 
 ## Common mistakes
- 
+
 1.  `blacklist PATH`: `PATH` is **still present**, but not accessible (with `whitelist` they **don't exist**)
 2.  `noblacklist ~/Documents/presentations` `blacklist ~/Documents`: does not work
 3.  whitelisting in profiles: new files are not saved (=> don't use for text editors, image editing software, ... )
 
 ## Guidelines
+
 1.  Write fail-safe profiles that use [`blacklist`, `noblacklist` and `whitelist`](https://github.com/netblue30/firejail/issues/1569). Recall that the `whitelist` directive blacklists everything else, so a user might want to temporarily disable it in a `.local` override, in order to give a program access to another directory. If there's no `blacklist`, then the program will have access to everything in the user's home directory. The `blacklist`s provide a failsafe if `whitelist`s are disables. Then you need `noblacklist`s for specific directories to allow a program to access them despite the profile including other `disable-*` profiles that do blacklist many programs. For more details, see the Wire [whitelist-noblacklist](https://github.com/netblue30/firejail/issues/2419#issuecomment-464938045) and [why we have blacklist, noblacklist, and whitelist in the same profile](https://github.com/netblue30/firejail/issues/1569).
     ```
     noblacklist ${HOME}/.config/Wire

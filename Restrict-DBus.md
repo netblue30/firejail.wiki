@@ -1,6 +1,7 @@
 Firejail can restrict the D-Bus access to only allow access to whitelisted names. See the manual pages for more details. This table shows evaluations of certain names.
 
 Legend
+
 - :warning: : You do not get what you expect
 - :shield: : Access to sensitive things (e.g. passwords, keyring, ...)
 - :boom: : Can be used to escape the sandbox (in theory)

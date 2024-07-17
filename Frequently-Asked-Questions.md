@@ -1,6 +1,5 @@
-<div style="height:20px;">&nbsp;</div>
-
 ## Technology
+
 * [Why on earth should I use Firejail?](#why-on-earth-should-i-use-firejail)
 * [How does it compare with AppArmor?](#how-does-it-compare-with-apparmor)
 * [How does it compare with Docker, LXC, nspawn, bubblewrap ?](#how-does-it-compare-with-docker-lxc-nspawn-bubblewrap)
@@ -8,6 +7,7 @@
 * [Can I sandbox a full OS?](#can-i-sandbox-a-full-os)
 
 ## Applications
+
 * [Firefox doesn’t open in a new sandbox.](#firefox-doesnt-open-in-a-new-sandbox-instead-it-opens-a-new-tab-in-an-existing-firefox-instance)
 * [How do I run two instances of Firefox?](#how-do-i-run-two-instances-of-firefox)
 * [How do I run Tor browser?](#how-do-i-run-tor-browser)
@@ -19,10 +19,12 @@
 * [How do I sandbox applications started via systemd or D-Bus services?](#how-do-i-sandbox-applications-started-via-systemd-or-d-bus-services)
 
 ## Usage
+
 * [How do I undo `firecfg`?](#how-do-i-undo-firecfg)
 * [How do I bypass firejail on a one-off basis?](#how-do-i-bypass-firejail-on-a-one-off-basis)
 
 ## Known Problems
+
 * [OverlayFS features disabled for Linux kernel 4.19 and newer](#overlayfs-features-disabled-for-linux-kernel-419-and-newer)
 * [A program isn't firejailed](#a-program-isnt-firejailed)
 * [RTNETLINK error using "--net" option](#RTNETLINK-error)
@@ -38,11 +40,7 @@
 * [I’ve noticed the title bar in Firefox shows “(as superuser)”, is this normal?](#ive-noticed-the-title-bar-in-firefox-shows-as-superuser-is-this-normal)
 * [Media issues with firejail 0.9.62 under Arch](#media-issues-with-firejail-0962-under-arch)
 
-<div style="height:20px;">&nbsp;</div>
-
 # Technology
-
-<div style="height:20px;">&nbsp;</div>
 
 ## Why on earth should I use Firejail?
 
@@ -51,7 +49,6 @@ Some existing Linux security solutions are easily defeated from internal and/or 
 For us, the user always comes first. We manage to keep the learning curve down. Actually, most of the time you don’t need to learn anything, just prefix your application with “firejail” and run it. This makes Firejail ideal for the regular, not-so-skilled home user.
 
 We use the latest Linux kernel security features, such as namespaces and seccomp-bpf. In our view these features are mature, and have been extensively tested in the market place by products such as Google Chrome or Docker.
-
 
 ## How does it compare with AppArmor?
 
@@ -62,7 +59,6 @@ It is recommended to only use AppArmor OR Firejail but not both at the same time
 In general to use both for a particular app, you will need to modify the pre-packaged app profiles for both AppArmor and Firejail to get them to work together. You need to add more privileges in AppArmor than is needed without Firejail, and you need to use less Firejail features otherwise it would be broken with AppArmor. Many times they will cancel eachother out rather than be complementary. We have multiple reports about broken apps when AppArmor and Firejail are used at the same time.
 
 Keep in mind that AppArmor is mandatory when enabled while Firejail can be easily circumvented (intentionally or not).  It should be possible to use Firejail just for seccomp and network control, those can not conflict with prepackaged AppArmor. See [#2248](https://github.com/netblue30/firejail/issues/2248) for a discussion on this.
- 
 
 ## How does it compare with Docker, LXC, nspawn, bubblewrap?
 
@@ -75,6 +71,7 @@ Containers and sandboxes use the same Linux kernel technology, Linux namespaces.
 The closest alternative to Firejail is bubblewrap. The technologies and capabilities used are roughly the same (Linux namespaces, bind mounts, capabilities, seccomp filters) but the design philosophies are different: simplicity over features. Bubblewrap chooses to provide only a set of basic tools to construct the sandbox, while Firejail has dedicated support for many applications with its application profiles and tailored exceptions in Firejail itself. One example is that bubblewrap always enforces `NO_NEW_PRIVS` `prctl(2)`. This ensures that child processes cannot acquire new privileges using `execve(2)` and in particular, this means that calling a set-uid binary (or one with file capabilities) does not result in an increase of privileges. With Firejail this can be chosen, so it's actually possible to weaken security when set-uid functionality is preferred, though this also means that set-uid programs can be sandboxed.
 
 Comparison of Firejail features vs. bubblewrap:
+
 * very detailed and easy to use profiles for hundreds of applications, especially highly important browsers, messaging apps and media players
 * automatic profile generation with `firejail --build`
 * automatic desktop integration with `firecfg`
@@ -96,9 +93,6 @@ The sandbox itself is a very small process. The setup is fast, typically several
 
 The idea so far was to target specific applications, such as Firefox and Chromium, or closed source apps like Steam and Skype. We are moving in the direction of sandboxing a full OS, but it will take some time to get there.
 
-
-<div style="height:20px;">&nbsp;</div>
-
 # Usage
 
 ## How do I undo firecfg?
@@ -113,37 +107,34 @@ For programs you never want jailed, create a file ending in `.conf` under `/etc/
 
 Note: As of version 0.9.72, This feature has not yet been released.
 
-
 See also:
+
 - https://github.com/netblue30/firejail/issues/2097
 - https://github.com/netblue30/firejail/issues/3665#issuecomment-707689049
 - https://github.com/netblue30/firejail/pull/5876
 
-
-<div style="height:20px;">&nbsp;</div>
-
 # Applications
- 
-<div style="height:20px;">&nbsp;</div>
 
 ## Firefox doesn’t open in a new sandbox. Instead, it opens a new tab in an existing Firefox instance
 
 By default, Firefox browser uses a single process to handle multiple windows. When you start the browser, if another Firefox process is already running, the existing process opens a new tab or a new window. Make sure Firefox is not already running when you start it in Firejail sandbox.
- 
 
 ## How do I run two instances of Firefox?
 
 Open `about:profiles` and create the new profile NAME.
 
 Start the first Firefox instance as usual:
+
 `````
     $ firejail firefox
 `````
+
 Then, start the second sandbox:
+
 `````
     $ firejail firefox -P "NAME" --no-remote
 `````
- 
+
 ## How do I run tor browser?
 
 See [Tor Browser home install](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#tor-browser-home-install).
@@ -151,17 +142,19 @@ See [Tor Browser home install](https://github.com/netblue30/firejail/wiki/Sandbo
 ## How do I run VLC in a sandbox without network access?
 
 `--net=none` command line switch installs a new TCP/IP stack in your sandbox. The stack is not connected to any external interface. For the programs running inside, the sandbox looks like a computer without any Ethernet interface.
+
 `````
     $ firejail --net=none vlc
 `````
+
 The best way to handle the command line switch is to place it in a `.local` file in `~/.config/firejail`. Create a `vlc.local` text file in this directory, with the following content:
+
 `````
     $ cat ~/.config/firejail/vlc.local
     net none
 `````
 
 See also: https://github.com/netblue30/firejail/wiki/Creating-overrides
- 
 
 ## Can you sandbox Steam games and Skype?
 
@@ -174,7 +167,6 @@ Running `ls /etc/firejail/*.profile` will list all the security profiles distrib
 Create a new file `~/.config/firejail/firefox.local` and add `ignore nodbus`.
 If you have `private-bin` enabled, you must also add `private-bin plasma-browser-integration-host`.
 
-
 ## How do I integrate firecfg into my package manager?
 
 Arch Linux: https://wiki.archlinux.org/index.php/Firejail#Using_Firejail_by_default
@@ -182,6 +174,7 @@ Arch Linux: https://wiki.archlinux.org/index.php/Firejail#Using_Firejail_by_defa
 Debian: https://github.com/netblue30/firejail/issues/2226#issuecomment-434249669
 
 Fedora: Install `python3-dnf-plugin-post-transaction-actions` and create `/etc/dnf/plugins/post-transaction-actions.d/firecfg.action` with this content:
+
 ```
 /usr/bin/*:any:firecfg
 /usr/sbin/*:any:firecfg
@@ -193,6 +186,7 @@ Fedora: Install `python3-dnf-plugin-post-transaction-actions` and create `/etc/d
 Depending on the dbus-policy of the profile you need to add different command to its local.
 If the dbus-policy is set to `filter`, it is enough to add `dbus-user.talk org.freedesktop.portal.Fcitx`.
 If it is set to none, you need to add
+
 ```
 dbus-user filter
 dbus-user.talk org.freedesktop.portal.Fcitx
@@ -213,12 +207,7 @@ systemd --user
 
 Currently the firecfg command doesn't do any of this automatically. For an alternative implementation that supports these features, see [firecfg.py](https://github.com/rusty-snake/firecfg.py).
 
-
-<div style="height:20px;">&nbsp;</div>
- 
 # Known Problems
-
-<div style="height:20px;">&nbsp;</div>
 
 ## OverlayFS features disabled for Linux kernel 4.19 and newer
 
@@ -237,12 +226,14 @@ If your program is installed under `/opt` you need to use `firejail /opt/foo/bar
 ## PulseAudio 7.0/8.0 issue
 
 The srbchannel IPC mechanism, introduced in PulseAudio 6.0, was enabled by default in release 7.0. Many Linux users are reporting sound problems when running applications in Firejail sandbox. It affects among others Ubuntu 16.04 and Mint users. This problem was fixed PulseAudio version 9.0. Run `firecfg --fix` in a terminal or apply the following configuration to mask the problem:
+
 `````
     $ mkdir -p ~/.config/pulse
     $ cd ~/.config/pulse
     $ cp /etc/pulse/client.conf .
     $ echo "enable-shm = no" >> client.conf
 `````
+
 A logout/login is required for the changes to take effect.
 
 If you have problems with PulseAudio 9.x use the previous fix, or configure `enable-memfd = yes` in `/etc/pulse/daemon.conf`.
@@ -257,11 +248,10 @@ Mail programs do not need to interact with the entirety of the filesystem. You m
 
 It is recommended to copy-paste links from with application with the hyperlink into an already running web browser. This will always be the safest bet, albeit not very user-friendly. See [#2228](https://github.com/netblue30/firejail/issues/2228) and [#2047](https://github.com/netblue30/firejail/issues/2047)
 
-
 ## Firefox 60 problems
 
 Firefox 60 doesn’t work with Firejail version 0.9.52 or older. Patched security profiles for are available for Firejail versions 0.9.38.x (LST) and 0.9.52. You can find them in our [profile fixes section]. Another option is to install a [newer version of Firejail](https://github.com/netblue30/firejail#installing).
- 
+
 ## LibreOffice on Ubuntu 18.04
 
 LibreOffice crashes when sandboxed with Firejail version 0.9.52 in Ubuntu 18.04. A patched security profile for Firejail 0.9.52 is available in our [profile fixes section]. Another option is to install a [newer version of Firejail](https://github.com/netblue30/firejail#installing).
@@ -275,7 +265,7 @@ Files blacklisted in a running jail cannot be removed from outside of jail. This
 Firejail implements blacklisting by mounting an empty, read-only file or directory on top of the original file. The kernel, at least the older kernels, will refuse to delete the file because it is a mount point in some other place in the system.
 
 The problem is fixed in Linux kernels 3.18 or newer.
- 
+
 ## Cannot connect to ibus-daemon in a new network namespace
 
 `ibus-daemon` is used to change the system language, for example to switch between English (US) input and Japanese inputs. In a sandbox using a new network namespace ibus-daemon socket is disabled and keyboard switching capability is lost.
@@ -283,7 +273,7 @@ The problem is fixed in Linux kernels 3.18 or newer.
 ## Cannot kill firejailed program
 
 Check namespace support like for killall (command option `--ns`) and adapt the command for `firejail --tree` output. 
- 
+
 ## Firefox crashing on Netflix, AMDGPU PRO, Nvidia closed source drivers
 
 You should first set `browser-allow-drm` to `yes` in `/etc/firejail/firejail.config` or add `ignore noexec ${HOME}` to your `firefox.local`.
@@ -294,6 +284,7 @@ If this didn't work, try the old solution.
 <details><summary>old solution</summary>
 
 We are still working on these problems. From what we’ve seen so far, these programs make liberal use of system calls such as chroot and ptrace. These syscalls have no place in regular, well behaved programs, and seccomp kills the application immediately. Workarounds involve disabling seccomp and allowing ptrace utility. Example:
+
 `````
     $ firejail --allow-debuggers --ignore=seccomp --ignore=protocol --ignore=noroot --ignore=nogroups --ignore=nonewprivs firefox --no-remote
 `````
@@ -316,6 +307,7 @@ private-etc ld.so.conf,ld.so.conf.d,ld.so.preload
 ```
 
 References:
+
 [#3147](https://github.com/netblue30/firejail/issues/3147)
 [#3157](https://github.com/netblue30/firejail/issues/3157)
 [#3158](https://github.com/netblue30/firejail/issues/3158)

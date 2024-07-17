@@ -40,7 +40,6 @@ noblacklist /srv/myimportant.file
 **IMPORTANT**: Do **NOT**  use `whitelist` for non-whitelisting profiles. It will break the profile.
 If a profile or any of its includes do not contain any `whitelist ${HOME}/…` or `include whitelist-common.inc` statements, it is not a whitelisting profile and **will** break.
 
-
 This happens because `whitelist` statements affecting `/home` will make everything in `/home` inaccessible except the `whitelist`ed paths.
 
 ### Disallow access to a file or directory
