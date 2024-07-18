@@ -4,7 +4,7 @@ Use an override if you would like to modify a profile. **Modifying a profile fil
 
 You may want to use parameters instead if your change is temporary.
 
-```
+```sh
 firejail --net=none --x11=xephyr vlc
 ```
 

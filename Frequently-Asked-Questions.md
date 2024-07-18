@@ -125,15 +125,15 @@ Open `about:profiles` and create the new profile NAME.
 
 Start the first Firefox instance as usual:
 
-`````
-    $ firejail firefox
-`````
+```sh
+firejail firefox
+```
 
 Then, start the second sandbox:
 
-`````
-    $ firejail firefox -P "NAME" --no-remote
-`````
+```sh
+firejail firefox -P "NAME" --no-remote
+```
 
 ## How do I run tor browser?
 
@@ -143,16 +143,16 @@ See [Tor Browser home install](https://github.com/netblue30/firejail/wiki/Sandbo
 
 `--net=none` command line switch installs a new TCP/IP stack in your sandbox. The stack is not connected to any external interface. For the programs running inside, the sandbox looks like a computer without any Ethernet interface.
 
-`````
-    $ firejail --net=none vlc
-`````
+```sh
+firejail --net=none vlc
+```
 
 The best way to handle the command line switch is to place it in a `.local` file in `~/.config/firejail`. Create a `vlc.local` text file in this directory, with the following content:
 
-`````
-    $ cat ~/.config/firejail/vlc.local
-    net none
-`````
+```console
+$ cat ~/.config/firejail/vlc.local
+net none
+```
 
 See also: https://github.com/netblue30/firejail/wiki/Creating-overrides
 
@@ -227,12 +227,12 @@ If your program is installed under `/opt` you need to use `firejail /opt/foo/bar
 
 The srbchannel IPC mechanism, introduced in PulseAudio 6.0, was enabled by default in release 7.0. Many Linux users are reporting sound problems when running applications in Firejail sandbox. It affects among others Ubuntu 16.04 and Mint users. This problem was fixed PulseAudio version 9.0. Run `firecfg --fix` in a terminal or apply the following configuration to mask the problem:
 
-`````
-    $ mkdir -p ~/.config/pulse
-    $ cd ~/.config/pulse
-    $ cp /etc/pulse/client.conf .
-    $ echo "enable-shm = no" >> client.conf
-`````
+```sh
+mkdir -p ~/.config/pulse
+cd ~/.config/pulse
+cp /etc/pulse/client.conf .
+echo "enable-shm = no" >> client.conf
+```
 
 A logout/login is required for the changes to take effect.
 

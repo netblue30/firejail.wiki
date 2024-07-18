@@ -22,7 +22,7 @@ The issue with trying to debug a setuid binary with gdb is that its non-trivial 
 
 This script will do what we want.  It first forks a background process as the current user which will immediately send itself a `STOP` signal.  Then gdb running as root will attach to that process, which will send it the `CONT` signal to continue execution.  Then the backgrounded process will exec the program with the given arguments.  This will allow the root gdb to trace the unprivileged firejail process from the absolute beginning.  A version of this script is now in [contrib/gdb-firejail.sh](../../blob/master/contrib/gdb-firejail.sh).
 
-```
+```bash
 #!/bin/bash
 FIREJAIL=$1
 
@@ -34,4 +34,6 @@ sudo gdb -e "$FIREJAIL" -p "$!"
 
 Strace has a similar problem to gdb, however, the developers were nice in that they allow a username to be specified for specifically for tracing setuid binaries.
 
-`sudo strace -u $USER <strace opts> firejail <firejail options>`
+```sh
+sudo strace -u $USER <strace opts> firejail <firejail options>
+```

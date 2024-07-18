@@ -10,7 +10,7 @@ You want to have the latest profiles and features, and/or you want to contribute
 
 The easiest way to install firejail from git is to clone the repo and use the 'traditional' configure+make steps to build and install it:
 
-```
+```sh
 git clone https://github.com/netblue30/firejail.git
 cd firejail
 ./configure --prefix=/usr
@@ -22,10 +22,10 @@ See `./configure --help` for additional flags like `--enable-apparmor` or `--ena
 
 Note that `git clone` gets you a local copy of an existing remote repository. In order to _update_ that local copy with new commits from the repository you can use `git pull`:
 
-```
+```sh
 cd firejail
 git pull
-./configure --prefix=/usr 
+./configure --prefix=/usr
 make
 sudo make install-strip
 ```
@@ -45,7 +45,7 @@ sudo firecfg
 
 If you want to explicitly exclude some applications from being sandboxed by Firejail you can add something like:
 
-```
+```sh
 sudo rm /usr/local/bin/VirtualBox
 ```
 
@@ -76,32 +76,32 @@ You will always need to install _git_ and _gcc_ compiler.
 
 For **AppArmor** support (default in Ubuntu since v7), installing _libapparmor-dev_ and _pkg-config_ are required:
 
-```bash
-$ sudo apt-get install git build-essential libapparmor-dev pkg-config
+```sh
+sudo apt-get install git build-essential libapparmor-dev pkg-config
 ```
 
 For **SELinux** support ([uncommon](https://github.com/netblue30/firejail/discussions/4057)), installing _libselinux1-dev_ and _pkg-config_ are required:
 
-```bash
-$ sudo apt-get install git build-essential libselinux1-dev pkg-config
+```sh
+sudo apt-get install git build-essential libselinux1-dev pkg-config
 ```
 
 - Full manual setup (installed files will not be manageable via apt or GUI frontends)
 
 With AppArmor:
 
-```bash
-$ git clone https://github.com/netblue30/firejail.git
-$ cd firejail
-$ ./configure --enable-apparmor --prefix=/usr && make && sudo make install-strip
+```sh
+git clone https://github.com/netblue30/firejail.git
+cd firejail
+./configure --enable-apparmor --prefix=/usr && make && sudo make install-strip
 ```
 
 With SELinux:
 
-```bash
-$ git clone https://github.com/netblue30/firejail.git
-$ cd firejail
-$ ./configure --enable-selinux --prefix=/usr && make && sudo make install-strip
+```sh
+git clone https://github.com/netblue30/firejail.git
+cd firejail
+./configure --enable-selinux --prefix=/usr && make && sudo make install-strip
 ```
 
 - Scripted setup (create and install deb file)
@@ -117,9 +117,9 @@ That's why we want to build an rpm and enable SELinux-labeling support in fireja
 
 - First you need to install some packages to build the rpm and clone the firejail git-repo:
 
-```bash
-$ sudo install rpmbuild libselinux-devel
-$ git clone "https://github.com/netblue30/firejail.git" firejail
+```sh
+sudo install rpmbuild libselinux-devel
+git clone "https://github.com/netblue30/firejail.git" firejail
 ```
 
 - You also need a spec file for firejail.
@@ -216,8 +216,8 @@ $ rpmbuild --nodebuginfo --quiet --define "_topdir $TOPDIR" -bb "$SPECDIR"/firej
 
 - Install the firejail rpm package:
 
-```
-$ sudo dnf install "$RPMDIR"/x86_64/firejail-*.rpm
+```sh
+sudo dnf install "$RPMDIR"/x86_64/firejail-*.rpm
 ```
 
 That's it!

@@ -39,7 +39,7 @@ TODO testing
 
 2. Create an openbox configuration file, ie in `$HOME/.config/openbox/rc.xml` with content
 
-```
+```xml
 <application class="*">
   <decor>no</decor>
   <maximized>yes</maximized>
@@ -64,13 +64,13 @@ alias firela='mkdir -p $HOME/tmpsecFire ; firejail --x11=xephyr --net=NET --priv
 
 5. Source your aliases ie in `.bashrc`: 
 
-```
+```sh
 . $HOME/.config/shells/aliases
 ```
 
 6. Insert this resizing script into your autostart folder (usually called like `$HOME/.config/autostart`) or use a complete [copy-paste approach](https://wiki.gentoo.org/wiki/User:Sakaki/Sakaki%27s_EFI_Install_Guide/Sandboxing_the_Firefox_Browser_with_Firejail#Setting_Up_Clipboard_Sharing_and_Display_Rescaling_for_Xephyr):
 
-```
+```bash
 #!/bin/bash
 # credits sakaki, GPLv3
 declare -a XEPHYRS
@@ -96,7 +96,7 @@ Read the man pages for further configuration.
 1. Attaching to existing x11 server  
 Attach any additional program by the display number given in `firemon --x11` ie
 
-```
+```sh
 DISPLAY=:150 PROGRAM
 ```
 

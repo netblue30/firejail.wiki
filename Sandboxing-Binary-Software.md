@@ -43,15 +43,15 @@ Hint: See [Wiki: Profiles](https://github.com/netblue30/firejail/wiki/Creating-P
 
 2. Unpack the archive in `/opt`:
 
-`````
+```console
 $ su
 # cd /opt
 # tar -xvf firefox-67.0.tar.bz2
-`````
+```
 
 3. Create a desktop file in ~/Desktop directory. This is the content of the file:
 
-`````
+```console
 $ cat ~/Desktop/firefox.desktop
 [Desktop Entry]
 Name=Firefox
@@ -59,7 +59,7 @@ Exec=firejail firefox --no-remote
 Icon=/opt/firefox/browser/chrome/icons/default/default48.png
 Terminal=false
 Type=Application
-`````
+```
 
 To start the browser click on the new desktop icon.
 
@@ -74,14 +74,14 @@ a new version becomes available.
 
 2. Unpack the archive in your home directory
 
-`````
-$ cd ~
-$ tar -xvf tor-browser-linux64-8.5.1_en-US.tar.xz
-`````
+```sh
+cd ~
+tar -xvf tor-browser-linux64-8.5.1_en-US.tar.xz
+```
 
 3. Create a desktop file in ~/Desktop directory. This is the content of the file:
 
-`````
+```console
 $ cat ~/Desktop/tor.desktop
 [Desktop Entry]
 Name=Tor
@@ -89,7 +89,7 @@ Exec=firejail --private=~/tor-browser_en-US ./start-tor-browser.desktop
 Icon=/home/username/tor-browser_en-US/Browser/browser/chrome/icons/default/default48.png
 Terminal=false
 Type=Application
-`````
+```
 
 Replace username with your current user name on Icon line above.
 
@@ -104,13 +104,13 @@ The Kdenlive video editor is distributed by the developers in the AppImage forma
 
 2. Copy the file in /opt directory
 
-`````
-$ sudo cp ~/bin/Kdenlive-17.12.0d-x86_64.AppImage /opt/.
-`````
+```sh
+sudo cp ~/bin/Kdenlive-17.12.0d-x86_64.AppImage /opt/.
+```
 
 3. Create a desktop file in `~/Desktop` directory. This is the content of the file:
 
-`````
+```console
 $ cat ~/Desktop/kdenlive.desktop
 [Desktop Entry]
 Name=Kdenlive
@@ -118,7 +118,7 @@ Exec=firejail --profile=/etc/firejail/kdenlive.profile --appimage /opt/Kdenlive-
 Terminal=false
 Type=Application
 Icon=/opt/kdenlive-icon.png
-`````
+```
 
 Drop an icon for the program in `/opt` or any other directory. The official Kdenlive icon is here: https://github.com/KDE/kdenlive/blob/master/data/icons/128-apps-kdenlive.png
 
@@ -132,14 +132,14 @@ Drop an icon for the program in `/opt` or any other directory. The official Kden
 2. Download the latest youtube-dl file as explained above
 3. Copy the downloaded file in `/usr/bin`
 
-`````
+```console
 $ su
 # cp youtube-dl /usr/bin/.
 # chmod +x /usr/bin/youtube-dl
-`````
+```
 
 4. Reconfigure Firejail
 
-`````
-$ sudo firecfg
-`````
+```sh
+sudo firecfg
+```

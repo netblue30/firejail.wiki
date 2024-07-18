@@ -78,8 +78,9 @@ The debugger options `--debug`, `--debug-{blacklists, caps, errnos, private-lib,
 ## Guidelines
 
 1.  Write fail-safe profiles that use [`blacklist`, `noblacklist` and `whitelist`](https://github.com/netblue30/firejail/issues/1569). Recall that the `whitelist` directive blacklists everything else, so a user might want to temporarily disable it in a `.local` override, in order to give a program access to another directory. If there's no `blacklist`, then the program will have access to everything in the user's home directory. The `blacklist`s provide a failsafe if `whitelist`s are disables. Then you need `noblacklist`s for specific directories to allow a program to access them despite the profile including other `disable-*` profiles that do blacklist many programs. For more details, see the Wire [whitelist-noblacklist](https://github.com/netblue30/firejail/issues/2419#issuecomment-464938045) and [why we have blacklist, noblacklist, and whitelist in the same profile](https://github.com/netblue30/firejail/issues/1569).
-    ```
-    noblacklist ${HOME}/.config/Wire
-    mkdir ${HOME}/.config/Wire
-    whitelist ${HOME}/.config/Wire
-    ```
+
+```
+noblacklist ${HOME}/.config/Wire
+mkdir ${HOME}/.config/Wire
+whitelist ${HOME}/.config/Wire
+```
