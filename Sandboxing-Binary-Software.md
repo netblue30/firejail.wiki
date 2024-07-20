@@ -43,10 +43,9 @@ Hint: See [Wiki: Profiles](https://github.com/netblue30/firejail/wiki/Creating-P
 
 2. Unpack the archive in `/opt`:
 
-```console
-$ su
-# cd /opt
-# tar -xvf firefox-67.0.tar.bz2
+```sh
+cd /opt
+sudo tar -xvf firefox-67.0.tar.bz2
 ```
 
 3. Create a desktop file in ~/Desktop directory. This is the content of the file:
@@ -132,10 +131,9 @@ Drop an icon for the program in `/opt` or any other directory. The official Kden
 2. Download the latest youtube-dl file as explained above
 3. Copy the downloaded file in `/usr/bin`
 
-```console
-$ su
-# cp youtube-dl /usr/bin/.
-# chmod +x /usr/bin/youtube-dl
+```sh
+sudo cp youtube-dl /usr/bin/.
+sudo chmod +x /usr/bin/youtube-dl
 ```
 
 4. Reconfigure Firejail
