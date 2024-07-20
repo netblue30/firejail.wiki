@@ -6,12 +6,12 @@ in their behavior, for example does firejail's `private-tmp` always bind-mount
 `/tmp/.X11-unix`, while systemd's `PrivateTmp=yes` does not. Always read the
 documentation of the option you use!
 
- - [`man 5 systemd.exec`]
- - [`man 5 systemd.resource-control`]
- - [`man 5 systemd.service`]
- - [`man 5 systemd.unit`]
- - [`man 1 firejail`]
- - [`man 5 firejail-profile`]
+- [`man 5 systemd.exec`]
+- [`man 5 systemd.resource-control`]
+- [`man 5 systemd.service`]
+- [`man 5 systemd.unit`]
+- [`man 1 firejail`]
+- [`man 5 firejail-profile`]
 
 [`man 5 systemd.exec`]: https://www.freedesktop.org/software/systemd/man/systemd.exec.html
 [`man 5 systemd.resource-control`]: https://www.freedesktop.org/software/systemd/man/systemd.resource-control.html
