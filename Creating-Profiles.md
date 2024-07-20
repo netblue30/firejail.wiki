@@ -5,9 +5,9 @@
   * [Steps for contributing your own profile](#steps-for-contributing-your-own-profile)
 * [Common mistakes](#common-mistakes)
 
-## General 
+## General
 
-`~/.config/firejail/` is the place for user-defined profiles.  
+`~/.config/firejail/` is the place for user-defined profiles.
 
 The default configuration starts any program with a profile in a sandbox. However a user can still run applications without firejail (`/usr/bin/firefox`) and use parameters to specify profiles (`firejail --noprofile firefox` or `firejail --profile=myprofile firefox`). Any local non-admin user can also load their own profiles by placing them in `~/.config/firejail`.
 

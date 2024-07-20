@@ -13,7 +13,7 @@ Warning: An abstract unix socket for session D-BUS might still be available. Use
 This is a very commonly seen warning.
 Abstract unix sockets (see `man unix`) have a path name starting with the NUL character, effectively zeroing their path length. As such they are not represented in the file system. Note that these are not the regular unix sockets found in /tmp/.X11-unix/*.
 
-On normal usage of `firejail` `netstat a | grep X11` shows abstract sockets `@/tmp/.X11-unix/X0` that hackers can use to attach 
+On normal usage of `firejail` `netstat a | grep X11` shows abstract sockets `@/tmp/.X11-unix/X0` that hackers can use to attach
 keylogger and screenshot programs to.
 
 Mitigations:
@@ -90,7 +90,7 @@ alias firela='mkdir -p $HOME/tmpsecFire ; firejail --x11=xephyr --net=NET \
   rm -fr $HOME/tmpsecFire' \
 ```
 
-5. Source your aliases ie in `.bashrc`: 
+5. Source your aliases ie in `.bashrc`:
 
 ```sh
 . $HOME/.config/shells/aliases

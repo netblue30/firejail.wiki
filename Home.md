@@ -19,7 +19,7 @@ This is a space to document frequently asked questions, tips and tricks, and any
 
 ## Editing this wiki
 
-You are highly encouraged to add your own tips and tricks! 
+You are highly encouraged to add your own tips and tricks!
 
 ### Adding a new page
 

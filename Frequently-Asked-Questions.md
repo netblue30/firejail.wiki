@@ -56,7 +56,7 @@ We use the latest Linux kernel security features, such as namespaces and seccomp
 
 Firejail uses private mount namespaces to achieve similar access controls compared to AppArmor and capability restrictions are also similar. In addition to those, Firejail can set up system call filtering with seccomp and restrict networking. Unlike Firejail, AppArmor can restrict mapping of files to memory. AppArmor's available features can vary widely across kernel versions and distros. Firejail also is executing SUID, elevating user's privileges temporarily, e.g. for setting up mounts, which can be an attack vector.
 
-It is recommended to only use AppArmor OR Firejail but not both at the same time for the same app. If you set a tight AppArmor profile already then you may want to stick with that. 
+It is recommended to only use AppArmor OR Firejail but not both at the same time for the same app. If you set a tight AppArmor profile already then you may want to stick with that.
 
 In general to use both for a particular app, you will need to modify the pre-packaged app profiles for both AppArmor and Firejail to get them to work together. You need to add more privileges in AppArmor than is needed without Firejail, and you need to use less Firejail features otherwise it would be broken with AppArmor. Many times they will cancel eachother out rather than be complementary. We have multiple reports about broken apps when AppArmor and Firejail are used at the same time.
 
@@ -83,7 +83,7 @@ Comparison of Firejail features vs. bubblewrap:
 * AppImage support
 * resource limits (`rlimit-*=`)
 * X11 sandboxing
-* construct new file systems easily with `private-bin`, `private-etc`, `private-lib` etc.  
+* construct new file systems easily with `private-bin`, `private-etc`, `private-lib` etc.
 * easy to use flags like `novideo`, `no3d`, `nodvd`, `notv`, `nogroups`, `noroot`, `nou2f`, `noexec` mount flag
 * easier seccomp filtering (compared to loading cBPF programs) with deny-listing and allow-listing, 32-bit support, `memory-deny-write-execute`, `protocol`
 
@@ -258,7 +258,7 @@ Firefox 60 doesn’t work with Firejail version 0.9.52 or older. Patched securit
 
 LibreOffice crashes when sandboxed with Firejail version 0.9.52 in Ubuntu 18.04. A patched security profile for Firejail 0.9.52 is available in our [profile fixes section]. Another option is to install a [newer version of Firejail](https://github.com/netblue30/firejail#installing).
 
-[profile fixes section]: https://github.com/netblue30/firejail/tree/master/etc-fixes 
+[profile fixes section]: https://github.com/netblue30/firejail/tree/master/etc-fixes
 
 ### Cannot install new software while Firejail is running
 
@@ -274,7 +274,7 @@ The problem is fixed in Linux kernels 3.18 or newer.
 
 ### Cannot kill firejailed program
 
-Check namespace support like for killall (command option `--ns`) and adapt the command for `firejail --tree` output. 
+Check namespace support like for killall (command option `--ns`) and adapt the command for `firejail --tree` output.
 
 ### Firefox crashing on Netflix, AMDGPU PRO, Nvidia closed source drivers
 
