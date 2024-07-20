@@ -57,9 +57,18 @@ xephyr-extra-paramts -resizeable -keybd ephyr,xkbmodel=evdev,xkblayout=de
 
 Create `.config/shells/aliases` with entries NET being one of your network adapter (output of `ip addr show` or `ls /sys/class/net`, *falkla* means *falkon* and *lan*):
 
-```
-alias falkla='mkdir -p $HOME/tmpFalk ; firejail --x11=xephyr --net=NET --whitelist=$HOME/tmpFalk --whitelist=$HOME/.config/openbox/rc.xml --profile=$PREFIX/etc/firejail/falkon.profile openbox --config-profile=$HOME/.config/openbox/rc.xml --startup "falkon" ; rm -fr $HOME/tmpFalk'
-alias firela='mkdir -p $HOME/tmpsecFire ; firejail --x11=xephyr --net=NET --private=$HOME/tmpsecFire --whitelist=$HOME/.config/openbox/rc.xml --profile=$PREFIX/etc/firejail/firefox.profile openbox --config-profile=$HOME/.config/openbox/rc.xml --startup "firefox --no-remote"; rm -fr $HOME/tmpsecFire'
+```sh
+alias falkla='mkdir -p $HOME/tmpFalk ; firejail --x11=xephyr --net=NET \
+  --whitelist=$HOME/tmpFalk --whitelist=$HOME/.config/openbox/rc.xml \
+  --profile=$PREFIX/etc/firejail/falkon.profile openbox \
+  --config-profile=$HOME/.config/openbox/rc.xml --startup "falkon"; \
+  rm -fr $HOME/tmpFalk'
+
+alias firela='mkdir -p $HOME/tmpsecFire ; firejail --x11=xephyr --net=NET \
+  --private=$HOME/tmpsecFire --whitelist=$HOME/.config/openbox/rc.xml \
+  --profile=$PREFIX/etc/firejail/firefox.profile openbox \
+  --config-profile=$HOME/.config/openbox/rc.xml --startup "firefox --no-remote"; \
+  rm -fr $HOME/tmpsecFire' \
 ```
 
 5. Source your aliases ie in `.bashrc`: 

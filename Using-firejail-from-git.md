@@ -32,8 +32,9 @@ sudo make install-strip
 
 Some more lines can be added to implement hardening measures as explained [here](https://firejail.wordpress.com/documentation-2/basic-usage/#suid):
 
-```
-sudo sed -i 's/# force-nonewprivs no/force-nonewprivs yes/' /etc/firejail/firejail.config
+```sh
+sudo sed -i 's/# force-nonewprivs no/force-nonewprivs yes/' \
+  /etc/firejail/firejail.config
 
 sudo groupadd firejail
 sudo chown -c root:firejail /usr/bin/firejail
@@ -124,7 +125,8 @@ git clone "https://github.com/netblue30/firejail.git" firejail
 
 - You also need a spec file for firejail.
 
-<details><summary>firejail.spec example</summary>
+<details>
+<summary>firejail.spec example</summary>
 
 ```
 Name:           firejail
@@ -204,14 +206,16 @@ This creates a directory named `firejail-build.XXXXXX` (where the `X`s are rando
 
 - You can now create the spec file in `$SPECDIR` and produce a tar.gz archive containing the source-code.
 
-```
-$ tar --exclude-vcs-ignore --exclude="./.git" --exclude="./test" --create --gzip --file "$SOURCEDIR/firejail.tar.gz" .
+```sh
+tar --exclude-vcs-ignore --exclude="./.git" --exclude="./test" --create \
+  --gzip --file "$SOURCEDIR/firejail.tar.gz" .
 ```
 
 - Start building the rpm:
 
-```
-$ rpmbuild --nodebuginfo --quiet --define "_topdir $TOPDIR" -bb "$SPECDIR"/firejail.spec
+```sh
+rpmbuild --nodebuginfo --quiet --define "_topdir $TOPDIR" -bb \
+  "$SPECDIR"/firejail.spec
 ```
 
 - Install the firejail rpm package:
@@ -226,7 +230,8 @@ That's it!
 
 Create a shell script to automate the build process.
 
-<details><summary> build-firejail-rpm.sh </summary>
+<details>
+<summary>build-firejail-rpm.sh</summary>
 
 ```bash
 #!/bin/bash
@@ -316,9 +321,11 @@ make install-strip DESTDIR=%{buildroot}
 %license COPYING
 EOF
 
-tar --exclude-vcs-ignore --exclude="./.git" --exclude="./test" --create --gzip --file "$SOURCEDIR/$NAME.tar.gz" .
+tar --exclude-vcs-ignore --exclude="./.git" --exclude="./test" --create \
+  --gzip --file "$SOURCEDIR/$NAME.tar.gz" .
 
-rpmbuild --nodebuginfo --quiet --define "_topdir $TOPDIR" -bb "$SPECDIR"/$NAME.spec
+rpmbuild --nodebuginfo --quiet --define "_topdir $TOPDIR" -bb \
+  "$SPECDIR"/$NAME.spec
 
 RPM="$NAME-$VERSION-$RELEASE.git$COMMIT$(rpm -E %{?dist}).$(rpm -E %_arch).rpm"
 

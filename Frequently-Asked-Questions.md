@@ -281,13 +281,16 @@ If you are using a firejail version older than 0.9.68 and NVIDIA proprietary dri
 
 If this didn't work, try the old solution.
 
-<details><summary>old solution</summary>
+<details>
+<summary>old solution</summary>
 
 We are still working on these problems. From what we’ve seen so far, these programs make liberal use of system calls such as chroot and ptrace. These syscalls have no place in regular, well behaved programs, and seccomp kills the application immediately. Workarounds involve disabling seccomp and allowing ptrace utility. Example:
 
-`````
-    $ firejail --allow-debuggers --ignore=seccomp --ignore=protocol --ignore=noroot --ignore=nogroups --ignore=nonewprivs firefox --no-remote
-`````
+```sh
+firejail --allow-debuggers --ignore=seccomp --ignore=protocol --ignore=noroot \
+  --ignore=nogroups --ignore=nonewprivs \
+  firefox --no-remote
+```
 
 </details>
 
