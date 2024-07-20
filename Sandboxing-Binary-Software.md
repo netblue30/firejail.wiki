@@ -28,7 +28,7 @@ We also have an AppImage example in Kdenlive. For a command-line application che
 If you install software by yourself and not with a package-manager, _you_ need to update the software.
 To have the actual security-patches installed is even more important for a secure system than sandboxing and hardening.
 
-# Applications
+## Applications
 
 1. [Mozilla Firefox](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#mozilla-firefox-opt-install)
 2. [Tor Browser](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#tor-browser-home-install)
@@ -37,7 +37,7 @@ To have the actual security-patches installed is even more important for a secur
 
 Hint: See [Wiki: Profiles](https://github.com/netblue30/firejail/wiki/Creating-Profiles#general) for Firejail's paths.
 
-## Mozilla Firefox (/opt install)
+### Mozilla Firefox (/opt install)
 
 1. Download the latest version of Firefox from https://www.mozilla.org/en-US/firefox/new/
 
@@ -62,7 +62,7 @@ Type=Application
 
 To start the browser click on the new desktop icon.
 
-## Tor Browser (/home install)
+### Tor Browser (/home install)
 
 The archive distributed by Tor project is structured as a self-contained system,
 similar to portable-apps on Windows. Unpack the archive in your home directory.
@@ -95,7 +95,7 @@ Replace username with your current user name on Icon line above.
 `~/tor-browser_en-US` directory acts as your new home directory inside the sandbox.
 To start the browser click on the new desktop icon.
 
-## Kdenlive (appimage)
+### Kdenlive (appimage)
 
 The Kdenlive video editor is distributed by the developers in the AppImage format. Download the archive, move it to `/opt` and build a desktop file.
 
@@ -121,7 +121,7 @@ Icon=/opt/kdenlive-icon.png
 
 Drop an icon for the program in `/opt` or any other directory. The official Kdenlive icon is here: https://github.com/KDE/kdenlive/blob/master/data/icons/128-apps-kdenlive.png
 
-## youtube-dl (command-line program)
+### youtube-dl (command-line program)
 
 [youtube-dl](https://github.com/ytdl-org/youtube-dl/) is a command-line program to download videos from YouTube.com and few other sites. Google changes YouTube quite often, breaking youtube-dl  application. A few days later, the youtube-dl developers release a new  version. You are interested in downloading "youtube-dl" file from the [release](https://github.com/ytdl-org/youtube-dl/releases) page:
 

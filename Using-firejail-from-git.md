@@ -6,7 +6,7 @@ You want to have the latest profiles and features, and/or you want to contribute
 + [Debian/Ubuntu](#debianubuntu)
 + [Fedora](#Fedora)
 
-# Makefile
+## Makefile
 
 The easiest way to install firejail from git is to clone the repo and use the 'traditional' configure+make steps to build and install it:
 
@@ -52,12 +52,12 @@ sudo rm /usr/local/bin/VirtualBox
 
 If you ever want to uninstall firejail, run `sudo make uninstall` in your local copy of the repository.
 
-## Pros
+### Pros
 
 - Simple
 - Works on any distro
 
-## Cons
+### Cons
 
 - It is generally disadvised to bypass your package manager when installing software
 - WARNING: make install `overwrites firejail.config`
@@ -65,11 +65,11 @@ If you ever want to uninstall firejail, run `sudo make uninstall` in your local 
 - Occasionally things might break
 - Uninstalling can be complicated if you delete the repo or run `./configure` with other flags
 
-# Arch Linux
+## Arch Linux
 
 The [AUR firejail-git](https://aur.archlinux.org/packages/firejail-git/) package enables [AppArmor](https://wiki.archlinux.org/index.php/AppArmor) by default.
 
-# Debian/Ubuntu
+## Debian/Ubuntu
 
 - Prepare your build environment
 
@@ -109,7 +109,7 @@ cd firejail
 
 Copy [update_deb.sh](https://github.com/netblue30/firejail/blob/master/contrib/update_deb.sh) script from contrib to a local directory and make it executable. The script enables AppArmor support by default and installs the firejail deb file via dpkg. If you need/want other configuration options, edit the script accordingly. You can use this script for updating your firejail from git installation.
 
-# Fedora
+## Fedora
 
 maintained by **@rusty-snake**
 

@@ -1,6 +1,6 @@
 An (incomplete) list of projects that use or complement firejail.
 
-## Tools ##
+## Tools
 
 * fdns ([repo](https://github.com/netblue30/fdns)) — Firejail DNS-over-HTTPS Proxy Server
 * firecfg.py ([repo](https://github.com/rusty-snake/firecfg.py)) — An improved firecfg written in python
@@ -27,14 +27,14 @@ An (incomplete) list of projects that use or complement firejail.
 * torjail ([repo](https://github.com/equk/torjail)) — download, verify & run torbrowser in a sandbox
 * xdg-open.c ([gist](https://gist.github.com/rusty-snake/5104dc53ce3e52eef86cc34d359aa10e)) — A xdg-open drop-in wrapper to make xdg-open work nicely with firejail
 
-## Configurations ##
+## Configurations
 
 * firejail-profiles ([repo](https://github.com/chiraag-nataraj/firejail-profiles)) — Tight Firejail profiles
 * firejail-profiles ([repo](https://github.com/laomaiweng/firejail-profiles)) — My firejail profiles
 * kyst ([repo](https://github.com/rusty-snake/kyst)) — Keep Your Sandbox Tight! – Actually just a collection of my own tight sandbox configurations.
 * Xe1phix-Firejail ([repo](https://gitlab.com/xe1phix/Xe1phix-Firejail)) – My custom firejail configurations, profiles, menus, syntax, etc.
 
-### Guides ###
+### Guides
 
 * firejailed-tor-browser ([repo](https://github.com/rusty-snake/firejailed-tor-browser)) — HOWTO: Firejailed Tor Browser
 * zoom-firejail ([repo](https://github.com/t-wissmann/zoom-firejail)) — My zoom setup in firejail that requires no global zoom installation
