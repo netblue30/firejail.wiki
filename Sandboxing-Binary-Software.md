@@ -30,12 +30,12 @@ To have the actual security-patches installed is even more important for a secur
 
 ## Applications
 
-1. [Mozilla Firefox](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#mozilla-firefox-opt-install)
-2. [Tor Browser](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#tor-browser-home-install)
-3. [Kdenlive](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#kdenlive-appimage)
-4. [youtube-dl](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#youtube-dl-command-line-program)
+1. [Mozilla Firefox](Sandboxing-Binary-Software#mozilla-firefox-opt-install)
+2. [Tor Browser](Sandboxing-Binary-Software#tor-browser-home-install)
+3. [Kdenlive](Sandboxing-Binary-Software#kdenlive-appimage)
+4. [youtube-dl](Sandboxing-Binary-Software#youtube-dl-command-line-program)
 
-Hint: See [Wiki: Profiles](https://github.com/netblue30/firejail/wiki/Creating-Profiles#general) for Firejail's paths.
+Hint: See [Wiki: Profiles](Creating-Profiles#general) for Firejail's paths.
 
 ### Mozilla Firefox (/opt install)
 

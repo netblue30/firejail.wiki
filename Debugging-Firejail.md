@@ -1,6 +1,6 @@
 ## General troubleshooting
 
-If you encounter an error, check the [known issues](https://github.com/netblue30/firejail/wiki/Frequently-Asked-Questions#known-problems) section first. It is also recommended to search the [issue tracker](https://github.com/netblue30/firejail/issues).
+If you encounter an error, check the [known issues](Frequently-Asked-Questions#known-problems) section first. It is also recommended to search the [issue tracker](https://github.com/netblue30/firejail/issues).
 
 Always check `firejail`'s output. If there is no output, run `firejail` with `--ignore=quiet`. There are several debug flags you can use to increase the verbosity of `firejail`, if needed, like `--debug`. See `firejail --help` for more details.
 

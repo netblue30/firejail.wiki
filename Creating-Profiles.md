@@ -24,7 +24,7 @@ The execution sequence is generally the following:
   3. Global customization
   4. Profile content (which often uses common settings)
 
-See [Locations and Types](https://github.com/netblue30/firejail/wiki/Creating-Profiles#locations-and-types), or the profile template in [`/usr/share/doc/firejail/profile.template`](https://github.com/netblue30/firejail/blob/master/etc/templates/profile.template) and the man page for understanding the customizations.
+See [Locations and Types](#locations-and-types), or the profile template in [`/usr/share/doc/firejail/profile.template`](https://github.com/netblue30/firejail/blob/master/etc/templates/profile.template) and the man page for understanding the customizations.
 
 ### Locations and Types
 
@@ -38,7 +38,7 @@ However, there are still some different file types:
     * Alias profiles, like `atom-beta.profile`. They usually only contain `include` statements. `atom-beta` is very similar to `atom`, so the same sandboxing settings are used.
     * Common profiles, like `firefox-common.profile`. Some applications have different flavors, like Firefox, and all have some sandboxing settings in common.
 * Overrides (`.local`)
-  * This file contains overrides which can override specific parts of a regular profile, like `curl.local`. Also see [this wiki page](https://github.com/netblue30/firejail/wiki/Creating-overrides)
+  * This file contains overrides which can override specific parts of a regular profile, like `curl.local`. Also see [this wiki page](Creating-overrides)
   * **`globals.local`** is a special override file. It will affect every regular profile.
 * Includes (`.inc`)
   * Every file type can be included, see the recurring `include globals.local` and `include $application.local` parts of almost every profile but this file type usually contains useful reusable statements, like `disable-common.inc`

@@ -139,7 +139,7 @@ firejail firefox -P "NAME" --no-remote
 
 ### How do I run tor browser?
 
-See [Tor Browser home install](https://github.com/netblue30/firejail/wiki/Sandboxing-Binary-Software#tor-browser-home-install).
+See [Tor Browser home install](Sandboxing-Binary-Software#tor-browser-home-install).
 
 ### How do I run VLC in a sandbox without network access?
 
@@ -156,7 +156,7 @@ $ cat ~/.config/firejail/vlc.local
 net none
 ```
 
-See also: https://github.com/netblue30/firejail/wiki/Creating-overrides
+See also: [Creating-overrides](Creating-overrides)
 
 ### Can you sandbox Steam games and Skype?
 
@@ -242,9 +242,9 @@ If you have problems with PulseAudio 9.x use the previous fix, or configure `ena
 
 ### Browser mailto and mail programs attachments do not work
 
-Mailto usually uses dbus and is thus disabled by default. [Create a local override](https://github.com/netblue30/firejail/wiki/Creating-overrides#ignore-a-specific-directive) and add `ignore nodbus` to the Firefox or Chromium override file as in [#2795](https://github.com/netblue30/firejail/issues/2795) and [#1718](https://github.com/netblue30/firejail/issues/1718).
+Mailto usually uses dbus and is thus disabled by default. [Create a local override](Creating-overrides#ignore-a-specific-directive) and add `ignore nodbus` to the Firefox or Chromium override file as in [#2795](https://github.com/netblue30/firejail/issues/2795) and [#1718](https://github.com/netblue30/firejail/issues/1718).
 
-Mail programs do not need to interact with the entirety of the filesystem. You may want to [allow access](https://github.com/netblue30/firejail/wiki/Creating-overrides#allow-access-to-a-file-or-directory) to a single directory for attachments and other downloads.
+Mail programs do not need to interact with the entirety of the filesystem. You may want to [allow access](Creating-overrides#allow-access-to-a-file-or-directory) to a single directory for attachments and other downloads.
 
 ### Cannot open hyperlink with web browser using another application
 
