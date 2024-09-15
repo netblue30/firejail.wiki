@@ -109,7 +109,9 @@ Run `sudo firecfg --clean`.
 
 `firecfg` works by simply creating symlinks in '/usr/local/bin' to the `/usr/bin/firejail` binary, which will then search for the app's binary (usually in `/usr/bin`). Because `/usr/local/bin/` comes before `/usr/bin` in `$PATH`, running `<app>` (e.g. `vlc`) will run `firejail`, so the app will start jailed by default. If you want to start it without a jail, run `/usr/bin/vlc`.
 
-For programs you never want jailed, create a file under `/etc/firejail/firecfg.d` containing `!foo` on separate lines for each program you want excluded, e.g. `!vlc`.
+For programs you never want jailed, create a file ending in `.conf` under `/etc/firejail/firecfg.d` containing `!foo` on separate lines for each program you want excluded, e.g. `!vlc`.
+
+Note: This feature has not yet been released.
 
 
 See also:
