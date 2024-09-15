@@ -111,7 +111,7 @@ Run `sudo firecfg --clean`.
 
 For programs you never want jailed, create a file ending in `.conf` under `/etc/firejail/firecfg.d` containing `!foo` on separate lines for each program you want excluded, e.g. `!vlc`.
 
-Note: This feature has not yet been released.
+Note: As of version 0.9.72, This feature has not yet been released.
 
 
 See also:
