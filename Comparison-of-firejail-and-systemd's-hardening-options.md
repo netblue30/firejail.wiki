@@ -1,5 +1,6 @@
 **TL;DR:** These tables list equivalent options rather than equal options. Read
-their docs!  
+their docs!
+
 **NOTE:** Keep in mind that systemd is made to run and sandbox system-services
 while firejail has its focus on desktop programs. Therefore some options differ
 in their behavior, for example does firejail's `private-tmp` always bind-mount
