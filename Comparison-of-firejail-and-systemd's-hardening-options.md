@@ -48,6 +48,8 @@ documentation of the option you use!
 | `read-only /` | `ProtectSystem=strict` |
 | `read-only /home`<br>`read-only /root`<br>`read-only /run/user` | `ProtectHome=read-only` |
 | `read-only /sys/fs/cgroup` | `ProtectControlGroups=yes` |
+| fixme | `ProtectControlGroups=private` |
+| fixme | `ProtectControlGroups=strict` |
 | `read-only /proc/acpi`<br>`read-only /proc/fs`<br>`read-only /proc/irq`<br>`read-only /proc/latency_stats`<br>`read-only /proc/sys`<br>`read-only /proc/sysrq-trigger`<br>`read-only /proc/timer_stats`<br>`read-only /sys` | `ProtectKernelTunables=yes` |
 | `read-only /foo` | `ReadOnlyPaths=/foo` |
 | `read-write /foo/bar` | `ReadWritePaths=/foo/bar` |
@@ -56,6 +58,7 @@ documentation of the option you use!
 | `tracelog` | Not Implemented |
 | `whitelist /mnt/backup` | `TemporaryFileSystem=/mnt`<br>`BindPaths=/mnt/backup` |
 | fixme | `BindPaths=` `BindReadOnlyPaths=` |
+| always | `PrivatePIDs=yes` |
 | always (via pid-namespace) | `ProtectProc=invisible` |
 | Not Implemented | `ProtectProc=noaccess` |
 | [#6491](https://github.com/netblue30/firejail/issues/6491) | `ProcSubset=pid` |
