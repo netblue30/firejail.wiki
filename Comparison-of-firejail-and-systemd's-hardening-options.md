@@ -111,7 +111,7 @@ systemd does not support Landlock (yet).
 | `net eth0` | Not Implemented |
 | `netfilter /etc/firejail/myfilter.net` | Not Implemented |
 | Not Implemented | `IPIngressFilterPath=` `IPEgressFilterPath=` |
-| `net eth0`<br>`netfilter ipdenyallow.net`<br><sup>nftables based</sup> | `IPAddressDeny=` `IPAddressAllow=`<br><sup>eBPF based</sup> |
+| `net eth0`<br>`netfilter ipdenyallow.net`<br><sub>nftables based</sub> | `IPAddressDeny=` `IPAddressAllow=`<br><sub>eBPF based</sub> |
 | fixme | `SocketBindAllow=` `SocketBindDeny=` |
 | fixme | `RestrictNetworkInterfaces=` |
 | `netns NAME` | `NetworkNamespacePath=/var/run/netns/NAME` |
