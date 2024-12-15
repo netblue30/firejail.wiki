@@ -26,6 +26,8 @@ documentation of the option you use!
 | -------- | ------- |
 | always | `PrivateMounts=yes` |
 | `blacklist /home`<br>`blacklist /root`<br>`blacklist /run/user` | `ProtectHome=yes` |
+| `read-only /home`<br>`read-only /root`<br>`read-only /run/user` | `ProtectHome=read-only` |
+| Possible via `tmpfs` or `whitelist` | `ProtectHome=tmpfs` |
 | `blacklist /boot` | `InaccessiblePaths=/boot` |
 | `chroot /foobaz` | `RootDirectory=/foobaz` |
 | `disable-mnt` | `InaccessiblePaths=/mnt`<br>`InaccessiblePaths=/media`<br>`InaccessiblePaths=/run/mount`(breaks systemd)<br>`InaccessiblePaths=/run/media` |
@@ -40,7 +42,7 @@ documentation of the option you use!
 | `private-lib` | Not Implemented |
 | `private-opt vivaldi` |  `TemporaryFileSystem=/opt`<br>`BindReadOnlyPaths=/opt/vivaldi` |
 | `private-srv www` | `TemporaryFileSystem=/srv`<br>`BindReadOnlyPaths=-/srv/www` |
-| `private-tmp` | `PrivateTmp=yes` |
+| `private-tmp` | `PrivateTmp=yes` / `PrivateTmp=disconnected` |
 | `read-only /usr` | `ProtectSystem=yes` |
 | `read-only /usr`<br>`read-only /etc` | `ProtectSystem=full` |
 | `read-only /` | `ProtectSystem=strict` |
@@ -67,6 +69,7 @@ documentation of the option you use!
 | `no3d` | `InaccessiblePaths=/dev/dri` |
 | `nodvd` | `InaccessiblePaths=/dev/sr*` |
 | `noinput` | `InaccessiblePaths=/dev/input` |
+| `noprinters` | fixme |
 | `nosound` | `InaccessiblePaths=/dev/snd` |
 | `notv` | `InaccessiblePaths=/dev/dvb` |
 | `nou2f` | `InaccessiblePaths=/dev/hidraw*` |
@@ -93,6 +96,10 @@ documentation of the option you use!
 | `caps.drop sys_module`<br>`blacklist /usr/lib/modules`<br>`seccomp.drop @module` | `ProtectKernelModules=yes`
 | fixme | `LockPersonality=yes` |
 
+## Landlock
+
+systemd does not support Landlock (yet).
+
 ## Networking
 
 | firejail | systemd |
@@ -104,7 +111,9 @@ documentation of the option you use!
 | `net eth0` | Not Implemented |
 | `netfilter /etc/firejail/myfilter.net` | Not Implemented |
 | Not Implemented | `IPIngressFilterPath=` `IPEgressFilterPath=` |
-| `net eth0`<br>`netfilter ipdenyallow.net` | `IPAddressDeny=` `IPAddressAllow=` |
+| `net eth0`<br>`netfilter ipdenyallow.net`<br><sup>nftables based</sup> | `IPAddressDeny=` `IPAddressAllow=`<br><sup>eBPF based</sup> |
+| fixme | `SocketBindAllow=` `SocketBindDeny=` |
+| fixme | `RestrictNetworkInterfaces=` |
 | `netns NAME` | `NetworkNamespacePath=/var/run/netns/NAME` |
 | `protocol unix,inet,inet6` | `RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6` |
 | fixme | `ProtectHostname=yes` |
@@ -133,6 +142,7 @@ D-Bus filtering is not implemented for systemd and blocking the system-bus socke
 | -------- | ------- |
 | `nogroups` | Not Implemented |
 | `noroot` | `PrivateUsers=yes` |
+| Not Implemented | `PrivateUsers=identity` |
 | Not Implemented | `User=user`<br>`Group=group`<br>`SupplementaryGroups=supp_group1 supp_group2` |
 | Not Implemented | `DynamicUser=yes` |
 | Not Implemented | `RemoveIPC=yes` |
