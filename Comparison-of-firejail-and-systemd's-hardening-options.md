@@ -58,7 +58,7 @@ documentation of the option you use!
 | fixme | `BindPaths=` `BindReadOnlyPaths=` |
 | always (via pid-namespace) | `ProtectProc=invisible` |
 | Not Implemented | `ProtectProc=noaccess` |
-| fixme | `ProcSubset=pid` |
+| [#6491](https://github.com/netblue30/firejail/issues/6491) | `ProcSubset=pid` |
 | Not Implemented | `RestrictSUIDSGID=yes` |
 
 ## Devices
@@ -91,6 +91,7 @@ documentation of the option you use!
 | [#3106](https://github.com/netblue30/firejail/issues/3106) | `SystemCallFilter=@system-service` |
 | `seccomp-error-action EPERM` (default) | `SystemCallErrorNumber=EPERM` |
 | `seccomp-error-action kill` | `SystemCallErrorNumber=` (default) |
+| fixme | `SystemCallLog=` |
 | `caps.drop sys_time,wake_alarm`<br>`seccomp.drop @clock`<br>`read-only /dev/rtc*` | `ProtectClock=yes` |
 | `caps.drop syslog`<br>`seccomp.drop syslog`<br>`blacklist /dev/kmsg`<br>`blacklist /proc/kmsg` | `ProtectKernelLogs=yes` |
 | `caps.drop sys_module`<br>`blacklist /usr/lib/modules`<br>`seccomp.drop @module` | `ProtectKernelModules=yes`
@@ -163,3 +164,4 @@ D-Bus filtering is not implemented for systemd and blocking the system-bus socke
 | `join` | `JoinsNamespaceOf=` |
 | `machine-id` | Not Implemented<br>Maybe you can use `ExecStartPre=!/bin/sh -c "dbus-uuidgen > /etc/machine-id"`, however until now nobody had tested this. |
 | `restrict-namespaces` | `RestrictNamespaces=` |
+| Not Implemented | `RestrictFileSystems=`
