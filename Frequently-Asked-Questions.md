@@ -14,7 +14,7 @@
 * [How do I run VLC in a sandbox without network access?](#how-do-i-run-vlc-in-a-sandbox-without-network-access)
 * [Can you sandbox Steam games and Skype?](#can-you-sandbox-steam-games-and-skype)
 * [How do I enable plasma browser integration in firefox?](#how-do-i-enable-plasma-browser-integration-in-firefox)
-* [How do I integrate firecfg into my package manager?](#how-do-i-integrate-firecfg-in-my-packagemanager)
+* [How do I integrate firecfg into my package manager?](#how-do-i-integrate-firecfg-in-my-package-manager)
 * [How can I enable fcitx?](#how-can-i-enable-fcitx)
 * [How do I sandbox applications started via systemd or D-Bus services?](#how-do-i-sandbox-applications-started-via-systemd-or-d-bus-services)
 
