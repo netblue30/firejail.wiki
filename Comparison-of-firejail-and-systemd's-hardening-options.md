@@ -110,7 +110,7 @@ systemd does not support Landlock (yet).
 | -------- | ------- |
 | `dns 9.9.9.9` | Not Implemented |
 | `hosts-file` | Not Implemented |
-| `hostname myhost` | Not Implemented |
+| `hostname myhost` | `ProtectHostname=private:myhost` |
 | `net none` | `PrivateNetwork=yes` |
 | `net eth0` | Not Implemented |
 | `netfilter /etc/firejail/myfilter.net` | Not Implemented |
