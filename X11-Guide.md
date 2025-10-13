@@ -11,7 +11,7 @@ Warning: An abstract unix socket for session D-BUS might still be available. Use
 ```
 
 This is a very commonly seen warning.
-Abstract unix sockets (see `man unix`) have a path name starting with the NUL character, effectively zeroing their path length. As such they are not represented in the file system. Note that these are not the regular unix sockets found in /tmp/.X11-unix/*.
+Abstract unix sockets (see `man unix`) have a path name starting with the NUL character, effectively zeroing their path length. As such they are not represented in the file system. Note that these are not the regular unix sockets found in `/tmp/.X11-unix/*`.
 
 On normal usage of `firejail` `netstat a | grep X11` shows abstract sockets `@/tmp/.X11-unix/X0` that hackers can use to attach
 keylogger and screenshot programs to.
@@ -20,7 +20,7 @@ Mitigations:
 
 - Pass `-nolisten local` to Xorg
 
-Trivial to add to ~/.xserverrc, cfr. https://wiki.archlinux.org/title/Xinit#xserverrc. The problem is usually with login managers (GDM) not supporting this option directly and also making it hard to pass additional arguments to the X server. Lightdm can be easily configured to disable both TCP connections + abstract X11 socket via its xserver-command configuration option.
+Trivial to add to `~/.xserverrc`, cfr. https://wiki.archlinux.org/title/Xinit#xserverrc. The problem is usually with login managers (GDM) not supporting this option directly and also making it hard to pass additional arguments to the X server. Lightdm can be easily configured to disable both TCP connections + abstract X11 socket via its xserver-command configuration option.
 
 - Use a *firejailed x11 server* or *Wayland*
 
