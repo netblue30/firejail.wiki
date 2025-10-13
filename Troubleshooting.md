@@ -101,7 +101,7 @@ So add these to the list (alongside any existing syscalls) in
 ~/.config/firejail/firefox.local (for example):
 
 ```
-seccomp !chroot,!umount2,!ptrace
+seccomp !chroot,!ptrace,!umount2
 ignore seccomp
 ```
 
