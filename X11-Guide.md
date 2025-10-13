@@ -77,23 +77,23 @@ xephyr-extra-paramts -resizeable -keybd ephyr,xkbmodel=evdev,xkblayout=de
 Create `.config/shells/aliases` with entries NET being one of your network adapter (output of `ip addr show` or `ls /sys/class/net`, *falkla* means *falkon* and *lan*):
 
 ```sh
-alias falkla='mkdir -p $HOME/tmpFalk ; firejail --x11=xephyr --net=NET \
-  --whitelist=$HOME/tmpFalk --whitelist=$HOME/.config/openbox/rc.xml \
-  --profile=$PREFIX/etc/firejail/falkon.profile openbox \
-  --config-profile=$HOME/.config/openbox/rc.xml --startup "falkon"; \
-  rm -fr $HOME/tmpFalk'
+alias falkla='mkdir -p "$HOME/tmpFalk" ; firejail --x11=xephyr --net=NET \
+  --whitelist="$HOME/tmpFalk" --whitelist="$HOME/.config/openbox/rc.xml" \
+  --profile="$PREFIX/etc/firejail/falkon.profile" openbox \
+  --config-profile="$HOME/.config/openbox/rc.xml" --startup "falkon"; \
+  rm -fr "$HOME/tmpFalk"'
 
-alias firela='mkdir -p $HOME/tmpsecFire ; firejail --x11=xephyr --net=NET \
-  --private=$HOME/tmpsecFire --whitelist=$HOME/.config/openbox/rc.xml \
-  --profile=$PREFIX/etc/firejail/firefox.profile openbox \
-  --config-profile=$HOME/.config/openbox/rc.xml --startup "firefox --no-remote"; \
-  rm -fr $HOME/tmpsecFire' \
+alias firela='mkdir -p "$HOME/tmpsecFire" ; firejail --x11=xephyr --net=NET \
+  --private="$HOME/tmpsecFire" --whitelist="$HOME/.config/openbox/rc.xml" \
+  --profile="$PREFIX/etc/firejail/firefox.profile" openbox \
+  --config-profile="$HOME/.config/openbox/rc.xml" --startup "firefox --no-remote"; \
+  rm -fr "$HOME/tmpsecFire"' \
 ```
 
 5. Source your aliases ie in `.bashrc`:
 
 ```sh
-. $HOME/.config/shells/aliases
+. "$HOME/.config/shells/aliases"
 ```
 
 6. Insert this resizing script into your autostart folder (usually called like `$HOME/.config/autostart`) or use a complete [copy-paste approach](https://wiki.gentoo.org/wiki/User:Sakaki/Sakaki%27s_EFI_Install_Guide/Sandboxing_the_Firefox_Browser_with_Firejail#Setting_Up_Clipboard_Sharing_and_Display_Rescaling_for_Xephyr):
@@ -106,7 +106,7 @@ rescale_displays() {
   declare -a xephyrs
   local display
   xephyrs=($(pgrep -u $(id -u) -a Xephyr | egrep -o "[[:digit:]]+$"))
-  for display in ${XEPHYRS[@]}; do
+  for display in "${XEPHYRS[@]}"; do
     xrandr --display ":$display" &> /dev/null
   done
 }
