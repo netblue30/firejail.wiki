@@ -105,7 +105,7 @@ declare -a XEPHYRS
 rescale_displays() {
   declare -a xephyrs
   local display
-  xephyrs=($(pgrep -u $(id -u) -a Xephyr | egrep -o "[[:digit:]]+$"))
+  xephyrs=($(pgrep -u "$(id -u)" -a Xephyr | egrep -o "[[:digit:]]+$"))
   for display in "${XEPHYRS[@]}"; do
     xrandr --display ":$display" &> /dev/null
   done
