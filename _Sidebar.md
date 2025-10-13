@@ -11,7 +11,7 @@
   - [Using firejail from git]
   - [Restrict DBus]
 - [Firejail Universe]
-- [Comparison of firejail and systemd's hardening options]
+- [Comparison of firejail and systemd hardening options]
 
 [Home]: Home
 [Creating overrides]: Creating-overrides
@@ -24,4 +24,4 @@
 [Using firejail from git]: Using-firejail-from-git
 [Restrict DBus]: Restrict-DBus
 [Firejail Universe]: Firejail-Universe
-[Comparison of firejail and systemd's hardening options]: Comparison-of-firejail-and-systemd's-hardening-options
+[Comparison of firejail and systemd hardening options]: Comparison-of-firejail-and-systemd-hardening-options
