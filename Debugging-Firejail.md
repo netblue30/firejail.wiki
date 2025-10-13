@@ -35,5 +35,5 @@ sudo gdb -e "$FIREJAIL" -p "$!"
 Strace has a similar problem to gdb, however, the developers were nice in that they allow a username to be specified for specifically for tracing setuid binaries.
 
 ```sh
-sudo strace -u $USER <strace opts> firejail <firejail options>
+sudo strace -u "$USER" <strace opts> firejail <firejail options>
 ```

@@ -39,7 +39,7 @@ sudo sed -i 's/# force-nonewprivs no/force-nonewprivs yes/' \
 sudo groupadd firejail
 sudo chown -c root:firejail /usr/bin/firejail
 sudo chmod -c 4750 /usr/bin/firejail
-sudo usermod -a -G firejail $USER
+sudo usermod -a -G firejail "$USER"
 
 sudo firecfg
 ```
