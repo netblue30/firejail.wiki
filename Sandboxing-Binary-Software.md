@@ -95,11 +95,11 @@ Replace username with your current user name on Icon line above.
 `~/tor-browser_en-US` directory acts as your new home directory inside the sandbox.
 To start the browser click on the new desktop icon.
 
-### Kdenlive (appimage)
+### Kdenlive (AppImage)
 
 The Kdenlive video editor is distributed by the developers in the AppImage format. Download the archive, move it to `/opt` and build a desktop file.
 
-1. Download the latest Kdenlive stable version in appimage format from https://kdenlive.org/en/download/
+1. Download the latest Kdenlive stable version in AppImage format from https://kdenlive.org/en/download/
 
 2. Copy the file in /opt directory
 

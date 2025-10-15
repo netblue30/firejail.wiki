@@ -5,8 +5,8 @@ An (incomplete) list of projects that use or complement firejail.
 * fdns ([repo](https://github.com/netblue30/fdns)) — Firejail DNS-over-HTTPS Proxy Server
 * firecfg.py ([repo](https://github.com/rusty-snake/firecfg.py)) — An improved firecfg written in python
 * firectl ([PyPI](https://pypi.org/project/firectl/)|[repo](https://github.com/rahiel/firectl)) — Control Firejail desktop integration
-* fire-install ([repo](https://codeberg.org/rps/fire-install)) — Installer that installs programs in `$HOME` directory, and sets up firejail sandbox for them. Useful for browsers, appimages, etc. Supports installation of programs in tar.gz/bz2/xz, zip and appimage formats.
-* fireinvoke ([repo](https://codeberg.org/rps/fireinvoke)) — A tool to easily run appimages and other programs in Firejail sandbox
+* fire-install ([repo](https://codeberg.org/rps/fire-install)) — Installer that installs programs in `$HOME` directory, and sets up firejail sandbox for them. Useful for browsers, AppImages, etc. Supports installation of programs in tar.gz/bz2/xz, zip and AppImage formats.
+* fireinvoke ([repo](https://codeberg.org/rps/fireinvoke)) — A tool to easily run AppImages and other programs in Firejail sandbox
 * FirejailEtcGenerator ([repo](https://github.com/SkewedZeppelin/FirejailEtcGenerator)) —
 * firejail-handler-extra ([repo](https://github.com/glitsj16/firejail-handler-extra)) — Extra URL handlers for Firejail
 * firejail-handler-http ([repo](https://github.com/glitsj16/firejail-handler-http)) — HTTP(S) URL handler for Firejail
