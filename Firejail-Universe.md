@@ -26,6 +26,7 @@ An (incomplete) list of projects that use or complement firejail.
 * raudit ([repo](https://github.com/rusty-snake/raudit)) — A configurable audit program for firejail-sandboxes with metrics
 * torjail ([repo](https://github.com/equk/torjail)) — download, verify & run torbrowser in a sandbox
 * xdg-open.c ([gist](https://gist.github.com/rusty-snake/5104dc53ce3e52eef86cc34d359aa10e)) — A xdg-open drop-in wrapper to make xdg-open work nicely with firejail
+* firejail-bundler ([repo](https://altlinux.space/aides-community/firejail-bundler)) — Merge a Firejail profile and its includes into one file
 
 ## Configurations
 
